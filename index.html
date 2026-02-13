@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Wisdom Trivia</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f8ff; text-align: center; padding: 50px; }
+        .container { background: white; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        .question { font-size: 1.2rem; margin: 20px 0; color: #555; }
+        .options button { display: block; width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #3498db; background: none; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: 0.3s; }
+        .options button:hover { background: #3498db; color: white; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2rem; }
+        .correct { color: green; }
+        .wrong { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bible Wisdom Trivia</h1>
+    <div id="quiz-box">
+        <p class="question" id="question">Loading...</p>
+        <div class="options" id="options"></div>
+        <p id="result"></p>
+        <button id="next-btn" style="display:none; margin-top: 20px; padding: 10px 20px; background: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer;">Next Question</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "Who built the Ark?", a: ["Moses", "Noah", "David"], correct: 1 },
+        { q: "What is the first book of the Bible?", a: ["Genesis", "Exodus", "Matthew"], correct: 0 },
+        { q: "Where was Jesus born?", a: ["Nazareth", "Jerusalem", "Bethlehem"], correct: 2 },
+        { q: "How many disciples did Jesus have?", a: ["10", "12", "7"], correct: 1 }
+    ];
+
+    let current = 0;
+    const qEl = document.getElementById("question");
+    const optEl = document.getElementById("options");
+    const resEl = document.getElementById("result");
+    const nextBtn = document.getElementById("next-btn");
+
+    function loadQ() {
+        resEl.innerHTML = "";
+        nextBtn.style.display = "none";
+        qEl.textContent = questions[current].q;
+        optEl.innerHTML = "";
+        questions[current].a.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.textContent = opt;
+            btn.onclick = () => check(index);
+            optEl.appendChild(btn);
+        });
+    }
+
+    function check(idx) {
+        if (idx === questions[current].correct) {
+            resEl.innerHTML = "<span class='correct'>Correct! Amen.</span>";
+        } else {
+            resEl.innerHTML = "<span class='wrong'>Try again next time!</span>";
+        }
+        nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.onclick = () => {
+        current = (current + 1) % questions.length;
+        loadQ();
+    };
+
+    loadQ();
+</script>
+
+</body>
+</html>
