@@ -1,76 +1,3192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-dv-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bible Wisdom Trivia</title>
-    <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f0f8ff; text-align: center; padding: 50px; }
-        .container { background: white; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        h1 { color: #2c3e50; }
-        .question { font-size: 1.2rem; margin: 20px 0; color: #555; }
-        .options button { display: block; width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #3498db; background: none; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: 0.3s; }
-        .options button:hover { background: #3498db; color: white; }
-        #result { margin-top: 20px; font-weight: bold; font-size: 1.2rem; }
-        .correct { color: green; }
-        .wrong { color: red; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#1877F2">
+<meta name="description" content="DV-Graphics — create tickers, stickers, GIFs and videos and share them to WhatsApp, Facebook and Instagram.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0iIzE4NzdGMiIvPgo8ZyBmaWxsPSIjZmZmZmZmIj4KPGNpcmNsZSBjeD0iMTc2IiBjeT0iMjU2IiByPSIzNCIvPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjM0Ii8+CjxjaXJjbGUgY3g9IjMzNiIgY3k9IjI1NiIgcj0iMzQiLz4KPHBhdGggZD0iTSA5NiAxNzYgTCA0MTYgMTc2IEwgNDE2IDIwMCBMIDk2IDIwMCBaIiBvcGFjaXR5PSIwLjU1Ii8+CjxwYXRoIGQ9Ik0gOTYgMzEyIEwgNDE2IDMxMiBMIDQxNiAzMzYgTCA5NiAzMzYgWiIgb3BhY2l0eT0iMC41NSIvPgo8L2c+Cjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5NiIgZmlsbD0iIzE4NzdGMiIvPgo8ZyBmaWxsPSIjZmZmZmZmIj4KPGNpcmNsZSBjeD0iMTc2IiBjeT0iMjU2IiByPSIzNCIvPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjM0Ii8+CjxjaXJjbGUgY3g9IjMzNiIgY3k9IjI1NiIgcj0iMzQiLz4KPHBhdGggZD0iTSA5NiAxNzYgTCA0MTYgMTc2IEwgNDE2IDIwMCBMIDk2IDIwMCBaIiBvcGFjaXR5PSIwLjU1Ii8+CjxwYXRoIGQ9Ik0gOTYgMzEyIEwgNDE2IDMxMiBMIDQxNiAzMzYgTCA5NiAzMzYgWiIgb3BhY2l0eT0iMC41NSIvPgo8L2c+Cjwvc3ZnPg==">
+<title>DV-Graphics</title>
+<meta property="og:title" content="DV-Graphics">
+<meta property="og:description" content="Create tickers, stickers and GIFs — share to WhatsApp and Facebook.">
+<meta property="og:image" content="REPLACE_WITH_YOUR_HOSTED_OG_IMAGE_URL">
+<style>
+/* styles.css starts here */
+  :root{
+    --dv-primary:#1877F2;
+    --dv-primary-dark:#0F5DC4;
+    --dv-primary-soft:#E7F0FE;
+    --dv-danger:#E0245E;
+    --dv-success:#17BF63;
+    --dv-bg:#F1F4F8;
+    --dv-surface:#FFFFFF;
+    --dv-surface-2:#F6F8FB;
+    --dv-text:#14171A;
+    --dv-text-muted:#57606A;
+    --dv-border:#E1E4E8;
+    --dv-overlay:rgba(20,23,26,0.55);
+    --dv-font:'Roboto', system-ui, -apple-system, sans-serif;
+    --dv-fs-base:19px;
+    --dv-fs-lg:22px;
+    --dv-fs-xl:26px;
+    --dv-fs-xxl:31px;
+    --dv-radius-sm:10px;
+    --dv-radius:16px;
+    --dv-radius-lg:22px;
+    --dv-touch:48px;
+    --dv-header-h:56px;
+    --dv-nav-h:68px;
+    --dv-safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  [data-dv-theme="dark"]{
+    --dv-primary:#3E92FF;
+    --dv-primary-dark:#1877F2;
+    --dv-primary-soft:#0E1A2B;
+    --dv-bg:#000000;
+    --dv-surface:#0A0A0A;
+    --dv-surface-2:#131313;
+    --dv-text:#E7E9EA;
+    --dv-text-muted:#8B98A5;
+    --dv-border:#242628;
+    --dv-overlay:rgba(0,0,0,0.7);
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:var(--dv-font);
+    font-size:var(--dv-fs-base);
+    line-height:1.45;
+    background:var(--dv-bg);
+    color:var(--dv-text);
+    -webkit-tap-highlight-color:transparent;
+    overscroll-behavior:none;
+    transition:background .2s ease,color .2s ease;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:var(--dv-fs-base);color:inherit;}
+  h1,h2,h3,p{margin:0;}
+  button{cursor:pointer;}
+  .dv-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  /* ---------- App shell ---------- */
+  #dv-app{min-height:100dvh;display:flex;flex-direction:column;}
+  .dv-header{
+    position:sticky;top:0;z-index:20;height:var(--dv-header-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 6px;background:var(--dv-surface);border-bottom:1px solid var(--dv-border);
+  }
+  .dv-header-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:var(--dv-fs-lg);}
+  .dv-header-title .dv-dot{width:10px;height:10px;border-radius:50%;background:var(--dv-primary);}
+  .dv-iconbtn{
+    width:var(--dv-touch);height:var(--dv-touch);min-width:var(--dv-touch);
+    display:flex;align-items:center;justify-content:center;background:transparent;border:none;border-radius:50%;color:var(--dv-text);
+  }
+  .dv-iconbtn:active{background:var(--dv-surface-2);}
+  .dv-iconbtn svg{width:24px;height:24px;}
+
+  main#dv-view-root{flex:1;overflow-y:auto;padding:16px 16px calc(var(--dv-nav-h) + var(--dv-safe-b) + 24px);}
+  .dv-view{display:none;}
+  .dv-view.dv-view-active{display:block;animation:dvFadeIn .18s ease;}
+  @keyframes dvFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .dv-bottomnav{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    height:calc(var(--dv-nav-h) + var(--dv-safe-b));
+    padding-bottom:var(--dv-safe-b);
+    display:flex;background:var(--dv-surface);border-top:1px solid var(--dv-border);
+  }
+  .dv-navbtn{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:transparent;border:none;color:var(--dv-text-muted);height:var(--dv-nav-h);
+  }
+  .dv-navbtn svg{width:24px;height:24px;}
+  .dv-navbtn span{font-size:var(--dv-fs-base);font-weight:600;}
+  .dv-navbtn.dv-active{color:var(--dv-primary);}
+
+  /* ---------- Cards / sections ---------- */
+  .dv-card{background:var(--dv-surface);border:1px solid var(--dv-border);border-radius:var(--dv-radius);padding:16px;}
+  .dv-section{margin-bottom:20px;}
+  .dv-section-title{font-size:var(--dv-fs-xl);font-weight:700;margin-bottom:10px;}
+  .dv-muted{color:var(--dv-text-muted);}
+
+  .dv-hero{
+    background:linear-gradient(135deg,var(--dv-primary),var(--dv-primary-dark));
+    color:#fff;border-radius:var(--dv-radius-lg);padding:22px;margin-bottom:18px;
+  }
+  .dv-hero h1{font-size:var(--dv-fs-xxl);font-weight:700;margin-bottom:6px;}
+  .dv-hero p{font-size:var(--dv-fs-base);opacity:.92;}
+
+  .dv-quickrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+  .dv-quickbtn{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;
+    border-radius:var(--dv-radius);padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+    min-height:var(--dv-touch);font-weight:600;
+  }
+  .dv-quickbtn svg{width:26px;height:26px;}
+
+  .dv-recent-strip{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;}
+  .dv-recent-item{flex:0 0 auto;width:120px;}
+  .dv-recent-thumb{
+    width:120px;height:120px;border-radius:var(--dv-radius-sm);object-fit:cover;
+    background:var(--dv-surface-2);border:1px solid var(--dv-border);display:block;
+  }
+  .dv-recent-name{font-size:var(--dv-fs-base);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* ---------- Form controls ---------- */
+  .dv-field{margin-bottom:16px;}
+  .dv-label{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:8px;}
+  .dv-label .dv-val{color:var(--dv-primary);font-weight:700;}
+  .dv-input,.dv-select,.dv-textarea{
+    width:100%;min-height:var(--dv-touch);border:1px solid var(--dv-border);border-radius:var(--dv-radius-sm);
+    padding:0 14px;background:var(--dv-surface);color:var(--dv-text);
+  }
+  .dv-textarea{padding:12px 14px;min-height:88px;resize:vertical;}
+  .dv-select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2357606A' d='M7 10l5 5 5-5z'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px;}
+  input[type="range"]{
+    width:100%;height:var(--dv-touch);-webkit-appearance:none;background:transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--dv-border);}
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--dv-primary);
+    margin-top:-10px;border:3px solid var(--dv-surface);box-shadow:0 1px 3px rgba(0,0,0,.3);
+  }
+  .dv-segmented{display:flex;border:1px solid var(--dv-border);border-radius:var(--dv-radius-sm);overflow:hidden;}
+  .dv-segmented button{
+    flex:1;min-height:var(--dv-touch);background:var(--dv-surface);border:none;font-weight:600;color:var(--dv-text-muted);
+    border-right:1px solid var(--dv-border);
+  }
+  .dv-segmented button:last-child{border-right:none;}
+  .dv-segmented button.dv-active{background:var(--dv-primary);color:#fff;}
+
+  .dv-swatchrow{display:flex;gap:10px;flex-wrap:wrap;}
+  .dv-swatch{width:40px;height:40px;border-radius:50%;border:2px solid var(--dv-border);display:flex;align-items:center;justify-content:center;}
+  .dv-swatch svg{width:20px;height:20px;color:#FFFFFF;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.5));}
+  .dv-swatch.dv-active{border-color:var(--dv-primary);box-shadow:0 0 0 2px var(--dv-primary-soft);}
+  .dv-colorinput{width:48px;height:40px;border:1px solid var(--dv-border);border-radius:8px;padding:2px;background:var(--dv-surface);}
+
+  .dv-iconpicker{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+  .dv-iconpicker button{
+    aspect-ratio:1;border:1px solid var(--dv-border);border-radius:var(--dv-radius-sm);background:var(--dv-surface);
+    display:flex;align-items:center;justify-content:center;color:var(--dv-text);
+  }
+  .dv-iconpicker button svg{width:22px;height:22px;}
+  .dv-iconpicker button.dv-active{border-color:var(--dv-primary);background:var(--dv-primary-soft);color:var(--dv-primary);}
+
+  .dv-toggle-row{display:flex;align-items:center;justify-content:space-between;min-height:var(--dv-touch);}
+  .dv-switch{position:relative;width:52px;height:30px;border-radius:15px;background:var(--dv-border);border:none;flex:0 0 auto;}
+  .dv-switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s ease;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+  .dv-switch.dv-on{background:var(--dv-primary);}
+  .dv-switch.dv-on::after{transform:translateX(22px);}
+
+  /* ---------- Buttons ---------- */
+  .dv-btn{
+    min-height:var(--dv-touch);border-radius:var(--dv-radius-sm);border:none;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;width:100%;
+  }
+  .dv-btn svg{width:22px;height:22px;}
+  .dv-btn-primary{background:var(--dv-primary);color:#fff;}
+  .dv-btn-secondary{background:var(--dv-surface-2);color:var(--dv-text);border:1px solid var(--dv-border);}
+  .dv-btn-danger{background:var(--dv-danger);color:#fff;}
+  .dv-btn-row{display:flex;gap:10px;}
+  .dv-btn-row .dv-btn{width:auto;flex:1;}
+  .dv-btn:active{filter:brightness(.92);}
+  .dv-btn:disabled{opacity:.5;}
+
+  /* ---------- Canvas preview ---------- */
+  .dv-preview-wrap{
+    border-radius:var(--dv-radius);overflow:hidden;border:1px solid var(--dv-border);
+    background:repeating-conic-gradient(#d9dde3 0% 25%, #eef0f3 0% 50%) 50% / 24px 24px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  [data-dv-theme="dark"] .dv-preview-wrap{background:repeating-conic-gradient(#1b1b1b 0% 25%, #262626 0% 50%) 50% / 24px 24px;}
+  .dv-preview-wrap canvas{width:100%;height:auto;display:block;}
+
+  /* ---------- Saved grid ---------- */
+  .dv-saved-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .dv-saved-card{background:var(--dv-surface);border:1px solid var(--dv-border);border-radius:var(--dv-radius);overflow:hidden;position:relative;}
+  .dv-saved-thumb{width:100%;aspect-ratio:1;object-fit:cover;background:var(--dv-surface-2);display:block;}
+  .dv-saved-meta{padding:10px;}
+  .dv-saved-name{font-size:var(--dv-fs-base);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dv-saved-tag{display:inline-block;font-size:19px;font-weight:700;color:var(--dv-primary);background:var(--dv-primary-soft);border-radius:6px;padding:1px 8px;margin-top:4px;}
+  .dv-saved-dots{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;border:none;display:flex;align-items:center;justify-content:center;}
+  .dv-saved-dots svg{width:20px;height:20px;}
+  .dv-empty{text-align:center;padding:40px 16px;color:var(--dv-text-muted);}
+  .dv-empty svg{width:56px;height:56px;margin-bottom:12px;opacity:.5;}
+
+  /* ---------- Modals / sidebars (full-screen 100dvh) ---------- */
+  .dv-modal{
+    position:fixed;inset:0;height:100dvh;width:100vw;z-index:80;background:var(--dv-surface);
+    display:flex;flex-direction:column;transform:translateY(100%);transition:transform .25s cubic-bezier(.3,.8,.4,1);
+  }
+  .dv-modal.dv-open{transform:translateY(0);}
+  .dv-modal-header{
+    height:var(--dv-header-h);flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:0 8px 0 16px;border-bottom:1px solid var(--dv-border);
+  }
+  .dv-modal-title{font-size:var(--dv-fs-lg);font-weight:700;}
+  .dv-modal-body{flex:1;overflow-y:auto;padding:16px;}
+  .dv-modal-footer{flex:0 0 auto;padding:14px 16px calc(14px + var(--dv-safe-b));border-top:1px solid var(--dv-border);}
+
+  .dv-menu-item{
+    display:flex;align-items:center;gap:14px;width:100%;background:transparent;border:none;text-align:left;
+    min-height:56px;padding:0 4px;color:var(--dv-text);border-bottom:1px solid var(--dv-border);font-weight:600;
+  }
+  .dv-menu-item svg{width:24px;height:24px;color:var(--dv-primary);flex:0 0 auto;}
+  .dv-menu-item.dv-danger{color:var(--dv-danger);}
+  .dv-menu-item.dv-danger svg{color:var(--dv-danger);}
+
+  /* ---------- Toast / Spinner (center) ---------- */
+  .dv-toast{
+    position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);z-index:200;
+    background:var(--dv-overlay);color:#fff;padding:16px 22px;border-radius:var(--dv-radius);
+    font-size:var(--dv-fs-base);font-weight:600;text-align:center;max-width:80vw;
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;
+  }
+  .dv-toast.dv-show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  .dv-spinner-overlay{
+    position:fixed;inset:0;z-index:190;background:var(--dv-overlay);display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;
+  }
+  .dv-spinner-overlay.dv-show{display:flex;}
+  .dv-spinner{width:52px;height:52px;border-radius:50%;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:dvSpin .8s linear infinite;}
+  @keyframes dvSpin{to{transform:rotate(360deg);}}
+  .dv-spinner-label{font-size:var(--dv-fs-base);font-weight:600;}
+
+  .dv-share-preview{width:100%;border-radius:var(--dv-radius);border:1px solid var(--dv-border);background:repeating-conic-gradient(#d9dde3 0% 25%, #eef0f3 0% 50%) 50% / 24px 24px;margin-bottom:16px;overflow:hidden;}
+  .dv-share-preview img,.dv-share-preview video{width:100%;display:block;}
+  .dv-share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+  .dv-share-app{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:none;color:var(--dv-text);}
+  .dv-share-app .dv-share-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;}
+  .dv-share-app span{font-size:19px;font-weight:600;}
+
+  .dv-social-cta{display:flex;justify-content:center;gap:18px;padding:22px 0 8px;}
+  .dv-social-btn{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    color:#fff;text-decoration:none;flex:0 0 auto;
+  }
+  .dv-social-btn svg{width:26px;height:26px;}
+  .dv-devphoto{width:110px;height:110px;border-radius:50%;overflow:hidden;margin:4px auto 14px;border:3px solid var(--dv-primary);}
+  .dv-devphoto img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .dv-devphoto-wrap{position:relative;width:128px;height:128px;margin:8px auto 14px;}
+  .dv-devphoto-ring{
+    position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, var(--dv-primary), transparent 65%, var(--dv-primary));
+    animation:dvRingSpin 3s linear infinite;
+  }
+  @keyframes dvRingSpin{ to{ transform:rotate(360deg); } }
+  .dv-devphoto-wrap .dv-devphoto{
+    position:absolute;inset:9px;margin:0;width:auto;height:auto;border:3px solid var(--dv-surface);
+  }
+  .dv-showmore{
+    background:transparent;border:none;color:var(--dv-primary);font-weight:700;font-size:19px;
+    min-height:44px;padding:0;
+  }
+
+  /* ---------- Dropdown menu (kebab menus) ---------- */
+  .dv-dropdown-backdrop{position:fixed;inset:0;z-index:150;background:transparent;display:none;}
+  .dv-dropdown-backdrop.dv-open{display:block;}
+  .dv-dropdown{
+    position:fixed;z-index:160;background:var(--dv-surface);border:1px solid var(--dv-border);
+    border-radius:var(--dv-radius-sm);box-shadow:0 8px 28px rgba(0,0,0,0.28);
+    min-width:240px;max-width:86vw;max-height:80vh;overflow-y:auto;display:none;
+  }
+  .dv-dropdown.dv-open{display:block;}
+  .dv-dropdown-item{
+    display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;
+    background:transparent;border:none;text-align:left;color:var(--dv-text);
+    border-bottom:1px solid var(--dv-border);font-weight:600;font-size:19px;
+  }
+  .dv-dropdown-item:last-child{border-bottom:none;}
+  .dv-dropdown-item svg{width:20px;height:20px;color:var(--dv-primary);flex:0 0 auto;}
+  .dv-dropdown-item.dv-danger{color:var(--dv-danger);}
+  .dv-dropdown-item.dv-danger svg{color:var(--dv-danger);}
+
+  /* ---------- Notepad ---------- */
+  .dv-fab{
+    position:absolute;right:18px;bottom:calc(18px + var(--dv-safe-b));width:64px;height:64px;border-radius:50%;
+    background:var(--dv-primary);color:#FFFFFF;display:flex;align-items:center;justify-content:center;border:none;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);z-index:15;
+  }
+  .dv-fab svg{width:30px;height:30px;}
+  .dv-active-icon{color:var(--dv-primary);background:var(--dv-primary-soft);border-radius:50%;}
+  .dv-toolbar{
+    display:flex;align-items:center;gap:0;overflow-x:auto;padding:4px 6px;
+    background:var(--dv-surface);border-bottom:1px solid var(--dv-border);flex:0 0 auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .dv-toolbar button{
+    flex:0 0 auto;width:68px;height:60px;min-width:68px;border-radius:10px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:transparent;border:none;color:var(--dv-text);
+  }
+  .dv-toolbar button:active{background:var(--dv-surface-2);}
+  .dv-toolbar button svg{width:26px;height:26px;}
+  .dv-toolbar button span{font-size:12px;font-weight:600;line-height:1;white-space:nowrap;}
+  .dv-toolbar-div{flex:0 0 auto;width:1px;height:36px;background:var(--dv-border);margin:0 4px;align-self:center;}
+  .dv-note-textarea{
+    flex:1;width:100%;border:none;outline:none;resize:none;padding:16px;
+    font-family:var(--dv-font);line-height:1.5;background:var(--dv-bg);color:var(--dv-text);
+  }
+
+  ::-webkit-scrollbar{width:0;height:0;}
+/* styles.css ends here */
+</style>
 </head>
 <body>
+<div id="dv-app">
+  <header class="dv-header">
+    <button class="dv-iconbtn" id="dv-btn-info" aria-label="About and information">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+    </button>
+    <div class="dv-header-title"><span class="dv-dot"></span><span id="dv-header-title-text">DV-Graphics</span></div>
+    <button class="dv-iconbtn" id="dv-btn-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
 
-<div class="container">
-    <h1>Bible Wisdom Trivia</h1>
-    <div id="quiz-box">
-        <p class="question" id="question">Loading...</p>
-        <div class="options" id="options"></div>
-        <p id="result"></p>
-        <button id="next-btn" style="display:none; margin-top: 20px; padding: 10px 20px; background: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer;">Next Question</button>
-    </div>
+  <main id="dv-view-root">
+    <section class="dv-view dv-view-active" id="dv-view-home"></section>
+    <section class="dv-view" id="dv-view-ticker"></section>
+    <section class="dv-view" id="dv-view-sticker"></section>
+    <section class="dv-view" id="dv-view-timer"></section>
+    <section class="dv-view" id="dv-view-saved"></section>
+  </main>
+
+  <nav class="dv-bottomnav">
+    <button class="dv-navbtn dv-active" data-dv-view="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="dv-navbtn" data-dv-view="ticker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 12h6"/></svg>
+      <span>Ticker</span>
+    </button>
+    <button class="dv-navbtn" data-dv-view="sticker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M15 3v6h6"/></svg>
+      <span>Sticker</span>
+    </button>
+    <button class="dv-navbtn" data-dv-view="timer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Timer</span>
+    </button>
+    <button class="dv-navbtn" data-dv-view="notes" id="dv-nav-notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>
+      <span>Note</span>
+    </button>
+  </nav>
 </div>
 
+<div class="dv-modal dv-sidebar" id="dv-sidebar-info"></div>
+<div class="dv-modal dv-sidebar" id="dv-sidebar-settings"></div>
+<div class="dv-modal" id="dv-sharesheet"></div>
+<div class="dv-modal" id="dv-fileviewer"></div>
+<div class="dv-modal" id="dv-rename-modal"></div>
+<div class="dv-modal" id="dv-delete-modal"></div>
+<div class="dv-modal" id="dv-notes-landing"></div>
+<div class="dv-modal" id="dv-notes-editor"></div>
+<div class="dv-modal" id="dv-confirm-modal"></div>
+<div class="dv-modal" id="dv-savenote-modal"></div>
+
+<div class="dv-dropdown-backdrop" id="dv-dropdown-backdrop"></div>
+<div class="dv-dropdown" id="dv-dropdown"></div>
+
+<div class="dv-toast" id="dv-toast"></div>
+<div class="dv-spinner-overlay" id="dv-spinner"><div class="dv-spinner"></div><div class="dv-spinner-label" id="dv-spinner-label">Working…</div></div>
+
 <script>
-    const questions = [
-        { q: "Who built the Ark?", a: ["Moses", "Noah", "David"], correct: 1 },
-        { q: "What is the first book of the Bible?", a: ["Genesis", "Exodus", "Matthew"], correct: 0 },
-        { q: "Where was Jesus born?", a: ["Nazareth", "Jerusalem", "Bethlehem"], correct: 2 },
-        { q: "How many disciples did Jesus have?", a: ["10", "12", "7"], correct: 1 }
-    ];
+// app.js starts here
+'use strict';
 
-    let current = 0;
-    const qEl = document.getElementById("question");
-    const optEl = document.getElementById("options");
-    const resEl = document.getElementById("result");
-    const nextBtn = document.getElementById("next-btn");
+/* ---------- 1. Config (single source of truth for branding) ---------- */
+const dvConfig = {
+  appName: 'DV-Graphics Studios',
+  tagline: 'Create tickers, stickers, GIFs & videos on the go— and share them across everywhere.',
+  ministryName: 'Rev. Don Victor, PhD',
+  communityName: 'Don Victor Ministries Online Community (DVMOC)',
+  developerName: 'Rev. Dr. Don Victor',
+  contactEmail: 'donvictorministry@gmail.com',
+  contactPhone: '+2347035794649',
+  whatsappNumber: '2348086590253',
+  facebookUrl: 'https://facebook.com/Rev.DonVictor',
+  website: 'https://donvictorministryorg.ng',
+  version: '1.0.0',
+  brand: {
+    email: '#EA4335',
+    facebook: '#1877F2',
+    whatsapp: '#25D366',
+    call: '#29B6F6'
+  },
+  developerPhoto: 'https://i.ibb.co/84dRKY60/Screenshot-20260103-005841.png',
+  aboutUs: 'This app exists to help spread the gospel, train believers, and disciple communities across continents using digital tools that put professional-grade creative power into the hands of everyday soul-winners.',
+  aboutDeveloper: 'DV-Graphics is designed and built by ' + 'Rev. Dr. Chris Victor Johnson, minister and digital-ministry pioneer, as a free tool for the Chris Online Community (COC) and the wider Body of Christ.',
+  aboutDeveloperParagraphs: [
+    'DV-Graphics is designed and built by Rev. Don Victor, PhD, minister and digital-ministry pioneer, as a free tool for the Don Victor Ministries Online Community (DVMOC) and the wider Body of Christ.',
+    'His work spans gospel outreach, evangelism training, and discipleship across multiple continents, all carried out through web applications built and maintained single-handedly, from concept to deployment.',
+    'DV-Graphics continues that mission — putting professional-grade creative tools directly into the hands of everyday soul-winners, with no design experience required.'
+  ],
+  proprietaryNotice: 'DV-Graphics is proprietary software. All designs you create remain yours to share freely for ministry and personal use. The application itself must never cloned, copied, resold, or redistributed without license and written permission.',
+  howToUse: [
+    'Open Ticker or Sticker from the bottom bar.',
+    'Type your message and pick colours, a background and a size.',
+    'Watch the live preview animate right on your screen.',
+    'Tap Export GIF or Export Video to render your file.',
+    'Share straight to WhatsApp, Facebook, Instagram or any app on your phone.',
+    'Everything you export is also kept in Saved for later.'
+  ]
+};
 
-    function loadQ() {
-        resEl.innerHTML = "";
-        nextBtn.style.display = "none";
-        qEl.textContent = questions[current].q;
-        optEl.innerHTML = "";
-        questions[current].a.forEach((opt, index) => {
-            const btn = document.createElement("button");
-            btn.textContent = opt;
-            btn.onclick = () => check(index);
-            optEl.appendChild(btn);
-        });
-    }
+/* ---------- 2. Event bus ---------- */
+const dvBus = new EventTarget();
+function dvEmit(name, detail){ dvBus.dispatchEvent(new CustomEvent(name, { detail })); }
+function dvOn(name, handler){ dvBus.addEventListener(name, handler); }
 
-    function check(idx) {
-        if (idx === questions[current].correct) {
-            resEl.innerHTML = "<span class='correct'>Correct! Amen.</span>";
-        } else {
-            resEl.innerHTML = "<span class='wrong'>Try again next time!</span>";
+/* ---------- 3. Small utilities ---------- */
+const dvUtil = {
+  uid(){ return 'dv' + Date.now().toString(36) + Math.random().toString(36).slice(2,8); },
+  clamp(v,min,max){ return Math.max(min, Math.min(max, v)); },
+  escapeHtml(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); },
+  formatBytes(n){
+    if (!n && n !== 0) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024*1024) return (n/1024).toFixed(0) + ' KB';
+    return (n/(1024*1024)).toFixed(1) + ' MB';
+  },
+  downloadBlob(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  },
+  timestampName(){
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2,'0');
+    return d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  },
+  blobToDataURL(blob){
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+  },
+  parseColor(val, fallback){
+    if(!val || !val.trim()) return fallback;
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.fillStyle = fallback;
+    ctx.fillStyle = val.trim();
+    return ctx.fillStyle; // The browser automatically converts 'black' or 'rgb()' to valid Hex here!
+  }
+};
+
+/* ---------- 4. Inline SVG icon set (dv- branded, no emoji) ---------- */
+// Shared watermark renderer — fixed white fill + black outline (no blur) so
+// it always stays legible regardless of the design's own colours. pos: 1=left, 2=center, 3=right.
+function dvDrawWatermark(ctx, w, h, text, pos, sizePx, y){
+  const x = pos === 1 ? 24 : (pos === 3 ? w - 24 : w / 2);
+  const align = pos === 1 ? 'left' : (pos === 3 ? 'right' : 'center');
+  ctx.save();
+  ctx.font = `900 ${sizePx}px Roboto, sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'alphabetic';
+  ctx.lineWidth = Math.max(2, Math.round(sizePx * 0.12));
+  ctx.strokeStyle = '#000000';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeText(text, x, y);
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+const dvIcons = {
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>',
+  pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5.5-5.5L4 21"/></svg>',
+  ticker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 12h6"/></svg>',
+  sticker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M15 3v6h6"/></svg>',
+  film: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>',
+  install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r=".6" fill="currentColor" stroke="none"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-2 6-2 8 0v14c-2-2-5-2-8 0z"/><path d="M20 5c-3-2-6-2-8 0v14c2-2 5-2 8 0z"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 0 1 5.6 11.2 1 1 0 0 0-.1.9l.6 2-2.1-.6a1 1 0 0 0-.8.1A7 7 0 1 1 12 5zm-2.6 3.4c-.2 0-.5 0-.7.4-.2.4-.9 1-.9 2.2s.9 2.6 1 2.8c.1.2 1.8 2.9 4.4 3.9 2.2.9 2.6.7 3.1.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4-.3-.2-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2z"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 4h3V1h-3a4 4 0 0 0-4 4v2H8v3h2v9h3v-9h3l1-3h-4V5c0-.5.3-1 1-1z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>',
+  cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="5" y1="8" x2="19" y2="8"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.1C.4 8.6 2 5 5.6 5 8 5 10 6.6 12 9c2-2.4 4-4 6.4-4C22 5 23.6 8.6 22 11.9 19.5 16.1 12 21 12 21z"/></svg>',
+  dove: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 12c3-2 5-1 6 .5.8-3 3-5.5 6-5.5-1 1-1.6 2-1.8 3 3-.6 5.4.4 6.8 2-2 .3-3.4 1-4.4 2.2 1.4.4 2.6 1.2 3.4 2.3-2-.2-3.6-.2-5-1-1 1.6-3 2.5-6 2.5-2.4 0-4.4-.7-5.8-2 1-.1 1.8-.4 2.4-.9C4 14.6 3.2 13.4 3 12z"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.6 7.2.8-5.4 5 1.5 7.1L12 18l-6.4 3.5 1.5-7.1-5.4-5 7.2-.8z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-.5 4.4-2 6-1.7 1.8-3 3.6-3 6.3A5.7 5.7 0 0 0 12 22a5.7 5.7 0 0 0 5-8.3c-.7 1-1.8 1.6-2.6 1.1-.9-.6-.6-1.8-.2-2.8.6-1.6 1-3.4-2.2-10z"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4 3 5-6 5 6 4-3-2 11H5z"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg>',
+  redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg>',
+  paste: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  zoomin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
+  zoomout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
+  select: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6M4 4v6M20 4h-6M20 4v6M4 20h6M4 20v-6M20 20h-6M20 20v-6"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+};
+
+function dvIcon(name){ return dvIcons[name] || ''; }
+
+/* ---------- 4b. Shared "contact us" CTA row (email / Facebook / WhatsApp / call) ---------- */
+function dvSocialCtaHtml(){
+  return `<div class="dv-social-cta">
+    <a class="dv-social-btn" style="background:${dvConfig.brand.email}" href="mailto:${dvConfig.contactEmail}" aria-label="Email us">${dvIcon('mail')}</a>
+    <a class="dv-social-btn" style="background:${dvConfig.brand.facebook}" href="${dvConfig.facebookUrl}" target="_blank" rel="noopener" aria-label="Facebook">${dvIcon('facebook')}</a>
+    <a class="dv-social-btn" style="background:${dvConfig.brand.whatsapp}" href="https://wa.me/${dvConfig.whatsappNumber}" target="_blank" rel="noopener" aria-label="WhatsApp">${dvIcon('whatsapp')}</a>
+    <a class="dv-social-btn" style="background:${dvConfig.brand.call}" href="tel:${dvConfig.contactPhone}" aria-label="Call us">${dvIcon('phone')}</a>
+  </div>`;
+}
+
+/* ---------- 5. Toast + Spinner ---------- */
+const dvToast = (() => {
+  const el = document.getElementById('dv-toast');
+  let hideTimer = null;
+  function show(message, opts){
+    opts = opts || {};
+    el.textContent = message;
+    el.classList.add('dv-show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => el.classList.remove('dv-show'), opts.duration || 2200);
+  }
+  return { show };
+})();
+
+const dvSpinner = (() => {
+  const overlay = document.getElementById('dv-spinner');
+  const label = document.getElementById('dv-spinner-label');
+  function show(text){ label.textContent = text || 'Working…'; overlay.classList.add('dv-show'); }
+  function update(text){ label.textContent = text; }
+  function hide(){ overlay.classList.remove('dv-show'); }
+  return { show, update, hide };
+})();
+
+/* ---------- 6. Theme (light default, dark toggle, persisted) ---------- */
+const dvTheme = (() => {
+  const KEY = 'dv-graphics-theme';
+  function get(){ return localStorage.getItem(KEY) || 'light'; }
+  function apply(mode){
+    document.documentElement.setAttribute('data-dv-theme', mode);
+    localStorage.setItem(KEY, mode);
+    dvEmit('dv:theme-changed', { mode });
+  }
+  function toggle(){ apply(get() === 'dark' ? 'light' : 'dark'); }
+  function init(){ apply(get()); }
+  return { init, toggle, get, apply };
+})();
+
+/* ---------- 6b. Hex colour helpers + 10-accent selector ---------- */
+function dvHexToRgb(hex){
+  hex = hex.replace('#','');
+  if (hex.length === 3) hex = hex.split('').map((c) => c+c).join('');
+  const num = parseInt(hex, 16);
+  return { r: (num>>16)&255, g: (num>>8)&255, b: num&255 };
+}
+function dvRgbToHex(r,g,b){
+  return '#' + [r,g,b].map((v) => dvUtil.clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
+}
+function dvAdjustHex(hex, amt){
+  const { r, g, b } = dvHexToRgb(hex);
+  const target = amt < 0 ? 0 : 255;
+  const p = Math.abs(amt);
+  return dvRgbToHex(r+(target-r)*p, g+(target-g)*p, b+(target-b)*p);
+}
+
+const dvAccent = (() => {
+  const KEY = 'dv-graphics-accent';
+  const PALETTE = [
+    { name: 'Facebook Blue', hex: '#1877F2' },
+    { name: 'Crimson',       hex: '#E0245E' },
+    { name: 'Royal Purple',  hex: '#7C3AED' },
+    { name: 'Emerald',       hex: '#10B981' },
+    { name: 'Sunset Orange', hex: '#F97316' },
+    { name: 'Golden Yellow', hex: '#F5B301' },
+    { name: 'Sky Teal',      hex: '#0EA5E9' },
+    { name: 'Rose Pink',     hex: '#EC4899' },
+    { name: 'Deep Indigo',   hex: '#4338CA' },
+    { name: 'Warm Amber',    hex: '#D97706' }
+  ];
+  function get(){ return localStorage.getItem(KEY) || PALETTE[0].hex; }
+  function apply(hex){
+    const isDark = dvTheme.get() === 'dark';
+    document.documentElement.style.setProperty('--dv-primary', hex);
+    document.documentElement.style.setProperty('--dv-primary-dark', dvAdjustHex(hex, -0.25));
+    document.documentElement.style.setProperty('--dv-primary-soft', isDark ? dvAdjustHex(hex, -0.82) : dvAdjustHex(hex, 0.88));
+    localStorage.setItem(KEY, hex);
+    dvEmit('dv:accent-changed', { hex });
+  }
+  function init(){ apply(get()); }
+  return { init, apply, get, PALETTE };
+})();
+dvOn('dv:theme-changed', () => dvAccent.apply(dvAccent.get()));
+
+/* ---------- 7. IndexedDB store for saved exports ---------- */
+const dvDB = (() => {
+  const DB_NAME = 'dv-graphics-db';
+  const STORE = 'files';
+  let dbPromise = null;
+  function open(){
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE)){
+          const store = db.createObjectStore(STORE, { keyPath: 'id' });
+          store.createIndex('createdAt', 'createdAt');
         }
-        nextBtn.style.display = "inline-block";
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbPromise;
+  }
+  async function put(record){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(record);
+      tx.oncomplete = () => resolve(record);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function getAll(){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => resolve((req.result || []).sort((a,b) => b.createdAt - a.createdAt));
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function get(id){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function remove(id){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  return { put, getAll, get, remove };
+})();
+
+/* ---------- 7b. Internal GIF89a/LZW encoder — zero network dependency.
+   Replaces the old cdnjs-hosted gif.js + a live fetch() for its worker
+   script. That fetch was the single CORS/network point of failure in
+   the whole app: if it couldn't reach cdnjs (firewall, ad-blocker,
+   offline testing, mobile carrier filtering), every GIF export on
+   Ticker, Sticker AND Timer died silently. This encoder runs entirely
+   in-page — nothing to fetch, nothing that can be blocked. ---------- */
+const dvGifEngine = {
+  // Uniform 6x6x6 colour cube (216 colours) + a reserved transparency slot.
+  quantizeFrame(imageData, transparentRGB){
+    const LEVELS = 6;
+    const palette = [];
+    for (let r = 0; r < LEVELS; r++)
+      for (let g = 0; g < LEVELS; g++)
+        for (let b = 0; b < LEVELS; b++)
+          palette.push([Math.round(r*255/(LEVELS-1)), Math.round(g*255/(LEVELS-1)), Math.round(b*255/(LEVELS-1))]);
+    while (palette.length < 255) palette.push([0,0,0]);
+    const transparentIndex = transparentRGB ? 255 : -1;
+    if (transparentRGB) palette.push(transparentRGB);
+    while (palette.length < 256) palette.push([0,0,0]);
+
+    const data = imageData.data;
+    const indices = new Uint8Array(imageData.width * imageData.height);
+    const tol = 40; // chroma-key matching tolerance
+    for (let i = 0, pix = 0; i < data.length; i += 4, pix++){
+      const r = data[i], g = data[i+1], b = data[i+2], a = data[i+3];
+      if (transparentRGB && (a < 10 ||
+          (Math.abs(r-transparentRGB[0]) < tol && Math.abs(g-transparentRGB[1]) < tol && Math.abs(b-transparentRGB[2]) < tol))){
+        indices[pix] = transparentIndex;
+        continue;
+      }
+      const ri = Math.round(r/255*(LEVELS-1));
+      const gi = Math.round(g/255*(LEVELS-1));
+      const bi = Math.round(b/255*(LEVELS-1));
+      indices[pix] = ri*LEVELS*LEVELS + gi*LEVELS + bi;
+    }
+    return { palette, indices, transparentIndex };
+  },
+
+  lzwEncode(indices, minCodeSize){
+    const clearCode = 1 << minCodeSize;
+    const eoiCode = clearCode + 1;
+    let codeSize = minCodeSize + 1;
+    let nextCode = eoiCode + 1;
+    let dict = new Map();
+    const resetDict = () => {
+      dict = new Map();
+      for (let i = 0; i < clearCode; i++) dict.set(String(i), i);
+      nextCode = eoiCode + 1;
+      codeSize = minCodeSize + 1;
+    };
+    resetDict();
+    const bits = [];
+    const pushCode = (code) => { for (let b = 0; b < codeSize; b++) bits.push((code >> b) & 1); };
+    pushCode(clearCode);
+    let w = String(indices[0]);
+    for (let i = 1; i < indices.length; i++){
+      const k = String(indices[i]);
+      const wk = w + ',' + k;
+      if (dict.has(wk)){ w = wk; }
+      else {
+        pushCode(dict.get(w));
+        dict.set(wk, nextCode++);
+        if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+        if (nextCode >= 4096){ pushCode(clearCode); resetDict(); }
+        w = k;
+      }
+    }
+    pushCode(dict.get(w));
+    pushCode(eoiCode);
+    const bytes = [];
+    for (let i = 0; i < bits.length; i += 8){
+      let byte = 0;
+      for (let b = 0; b < 8; b++) if (bits[i+b]) byte |= (1 << b);
+      bytes.push(byte);
+    }
+    return bytes;
+  },
+
+  async buildGif(frames, width, height, delayCs, loop, transparentRGB, onProgress){
+    const out = [];
+    const pushByte = (b) => out.push(b & 0xFF);
+    const pushBytes = (arr) => arr.forEach(pushByte);
+    const pushStr = (s) => { for (let i = 0; i < s.length; i++) pushByte(s.charCodeAt(i)); };
+    const pushShort = (v) => { pushByte(v & 0xFF); pushByte((v >> 8) & 0xFF); };
+
+    pushStr('GIF89a');
+    pushShort(width); pushShort(height);
+    pushByte(0xF7); pushByte(0); pushByte(0);
+
+    const first = this.quantizeFrame(frames[0], transparentRGB);
+    first.palette.forEach((c) => pushBytes(c));
+
+    if (loop){
+      pushByte(0x21); pushByte(0xFF); pushByte(0x0B);
+      pushStr('NETSCAPE2.0');
+      pushByte(0x03); pushByte(0x01); pushShort(0); pushByte(0x00);
     }
 
-    nextBtn.onclick = () => {
-        current = (current + 1) % questions.length;
-        loadQ();
+    for (let fi = 0; fi < frames.length; fi++){
+      const q = this.quantizeFrame(frames[fi], transparentRGB);
+      pushByte(0x21); pushByte(0xF9); pushByte(0x04);
+      pushByte(q.transparentIndex >= 0 ? 0x01 : 0x00);
+      pushShort(delayCs);
+      pushByte(q.transparentIndex >= 0 ? q.transparentIndex : 0x00);
+      pushByte(0x00);
+
+      pushByte(0x2C);
+      pushShort(0); pushShort(0);
+      pushShort(width); pushShort(height);
+      pushByte(0x00);
+
+      const minCodeSize = 8;
+      pushByte(minCodeSize);
+      const lzwBytes = this.lzwEncode(q.indices, minCodeSize);
+      for (let i = 0; i < lzwBytes.length; i += 255){
+        const chunk = lzwBytes.slice(i, i+255);
+        pushByte(chunk.length);
+        pushBytes(chunk);
+      }
+      pushByte(0x00);
+
+      // Yield to the browser after every frame so the spinner overlay and
+      // its live percentage actually get painted, instead of the whole
+      // encode running as one uninterrupted block that freezes the UI.
+      if (onProgress) onProgress((fi + 1) / frames.length);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+
+    pushByte(0x3B);
+    return new Uint8Array(out);
+  }
+};
+
+/* ---------- 8. Recorder: GIF + WebM/MP4 capture off a <canvas> ---------- */
+const dvRecorder = {
+  async captureGIF(canvas, drawFrame, opts){
+    opts = opts || {};
+    const frameCount = opts.frameCount || 30;
+    const delay = opts.delay || 60;
+    const transparentHex = opts.transparentHex || null;
+    const onProgress = opts.onProgress || null;
+    const offscreen = document.createElement('canvas');
+    offscreen.width = canvas.width; offscreen.height = canvas.height;
+    const octx = offscreen.getContext('2d');
+
+    let transparentRGB = null;
+    if (transparentHex){
+      const clean = String(transparentHex).replace(/^0x|^#/i, '');
+      const num = parseInt(clean, 16);
+      transparentRGB = [(num>>16)&255, (num>>8)&255, num&255];
+    }
+
+    const frames = [];
+    for (let i = 0; i < frameCount; i++){
+      drawFrame(i / frameCount);
+      octx.clearRect(0, 0, offscreen.width, offscreen.height);
+      octx.drawImage(canvas, 0, 0);
+      frames.push(octx.getImageData(0, 0, offscreen.width, offscreen.height));
+      if (onProgress) onProgress(Math.round(((i + 1) / frameCount) * 40));
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+
+    const delayCs = Math.max(2, Math.round(delay / 10));
+    const bytes = await dvGifEngine.buildGif(frames, offscreen.width, offscreen.height, delayCs, true, transparentRGB, (p) => {
+      if (onProgress) onProgress(40 + Math.round(p * 60));
+    });
+    return new Blob([bytes], { type: 'image/gif' });
+  },
+  /**
+   * Record a live canvas (driven by `driveFrame(elapsedMs)` on each
+   * animation tick) into a WebM video for `durationMs`. WebM via the
+   * browser's native MediaRecorder — no library needed, and both
+   * WhatsApp and Facebook accept WebM uploads directly.
+   */
+  captureWebM(canvas, driveFrame, opts){
+    opts = opts || {};
+    const durationMs = opts.durationMs || 4000;
+    const fps = opts.fps || 30;
+    return new Promise((resolve, reject) => {
+      let stream;
+      try{ stream = canvas.captureStream(fps); }
+      catch (err){ reject(err); return; }
+      const mimeCandidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      const mime = mimeCandidates.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || 'video/webm';
+      let recorder;
+      try{ recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_000_000 }); }
+      catch (err){ reject(err); return; }
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+      recorder.onerror = (e) => reject(e.error || new Error('Recording failed'));
+
+      const startTime = performance.now();
+      recorder.start(100);
+      function tick(now){
+        const elapsed = now - startTime;
+        driveFrame(elapsed);
+        if (elapsed < durationMs){ requestAnimationFrame(tick); }
+        else { recorder.stop(); }
+      }
+      requestAnimationFrame(tick);
+    });
+  },
+  /**
+   * ENGINE FIX: Countdown Studio calls dvRecorder.captureMP4(...), which
+   * did not exist anywhere in this file — every "Export Video" tap on a
+   * Timer would throw immediately. This adds it: try native MP4 recording
+   * first (MediaRecorder mp4/H.264, zero dependency, supported on modern
+   * Chrome/Android), and fall back to the existing WebM path — always
+   * returning a real Blob so exportVideo()'s .mime / filename handling
+   * keeps working either way. drawFrame here receives elapsed SECONDS
+   * (matching how the Timer studio's callback is written), unlike
+   * captureWebM's driveFrame which receives elapsed milliseconds.
+   */
+  captureMP4(canvas, drawFrameSeconds, opts){
+    opts = opts || {};
+    const durationMs = opts.durationMs || 5000;
+    const fps = opts.fps || 30;
+    return new Promise((resolve, reject) => {
+      let stream;
+      try{ stream = canvas.captureStream(fps); }
+      catch (err){ reject(err); return; }
+
+      const mp4Candidates = ['video/mp4;codecs=avc1', 'video/mp4'];
+      const webmCandidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+      const supported = (m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m);
+      const mime = mp4Candidates.find(supported) || webmCandidates.find(supported) || 'video/webm';
+
+      let recorder;
+      try{ recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_000_000 }); }
+      catch (err){ reject(err); return; }
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => resolve(new Blob(chunks, { type: mime.split(';')[0] }));
+      recorder.onerror = (e) => reject(e.error || new Error('Recording failed'));
+
+      const startTime = performance.now();
+      recorder.start(100);
+      function tick(now){
+        const elapsedMs = now - startTime;
+        drawFrameSeconds(elapsedMs / 1000);
+        if (elapsedMs < durationMs){ requestAnimationFrame(tick); }
+        else { recorder.stop(); }
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+};
+
+/* ---------- 9. Share sheet ---------- */
+const dvShareSheet = (() => {
+  const root = document.getElementById('dv-sharesheet');
+  const socialApps = [
+    { key: 'whatsapp', label: 'WhatsApp', color: '#25D366', icon: 'whatsapp' },
+    { key: 'facebook', label: 'Facebook', color: '#1877F2', icon: 'facebook' },
+    { key: 'instagram', label: 'Instagram', color: '#C0198E', icon: 'instagram' }
+  ];
+  let current = null; // { blob, filename, mime, title }
+
+  function render(){
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">Share your creation</div>
+        <button class="dv-iconbtn" id="dv-share-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body">
+        <div class="dv-share-preview" id="dv-share-preview"></div>
+        <div class="dv-share-grid" id="dv-share-apps"></div>
+        <div class="dv-btn-row">
+          <button class="dv-btn dv-btn-secondary" id="dv-share-download">${dvIcon('download')} Download</button>
+          <button class="dv-btn dv-btn-primary" id="dv-share-native">${dvIcon('share')} Share…</button>
+        </div>
+      </div>
+      <div class="dv-modal-footer">
+        <div class="dv-muted" style="text-align:center;">Saved to your Saved tab automatically.</div>
+      </div>`;
+    const appsWrap = root.querySelector('#dv-share-apps');
+    appsWrap.innerHTML = socialApps.map((a) => `
+      <button class="dv-share-app" data-dv-app="${a.key}">
+        <span class="dv-share-icon" style="background:${a.color}">${dvIcon(a.icon)}</span>
+        <span>${a.label}</span>
+      </button>`).join('');
+    root.querySelector('#dv-share-close').addEventListener('click', close);
+    root.querySelector('#dv-share-download').addEventListener('click', () => {
+      if (current) dvUtil.downloadBlob(current.blob, current.filename);
+      dvToast.show('Downloaded to your device');
+    });
+    root.querySelector('#dv-share-native').addEventListener('click', () => shareCurrent(null));
+    appsWrap.querySelectorAll('[data-dv-app]').forEach((btn) => {
+      btn.addEventListener('click', () => shareCurrent(btn.getAttribute('data-dv-app')));
+    });
+  }
+
+  async function shareCurrent(target){
+    if (!current) return;
+    await dvShareTo(target, current.blob, current.filename, current.mime, current.title);
+  }
+
+  function open(payload){
+    current = payload;
+    render();
+    const preview = root.querySelector('#dv-share-preview');
+    const url = URL.createObjectURL(payload.blob);
+    if (payload.mime.startsWith('video/')){
+      preview.innerHTML = `<video src="${url}" controls playsinline muted loop></video>`;
+    } else {
+      preview.innerHTML = `<img src="${url}" alt="Export preview">`;
+    }
+    root.classList.add('dv-open');
+  }
+  function close(){ root.classList.remove('dv-open'); }
+  return { open, close };
+})();
+
+/* ---------- 9a. Cross-platform share helper (used by Share Sheet + Saved dropdown) ---------- */
+async function dvShareTo(target, blob, filename, mime, title){
+  const file = new File([blob], filename, { type: mime });
+  if (navigator.canShare && navigator.canShare({ files: [file] })){
+    try{
+      await navigator.share({ files: [file], title: title || dvConfig.appName, text: title || '' });
+      return;
+    } catch (err){
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  dvUtil.downloadBlob(blob, filename);
+  const encodedTitle = encodeURIComponent(title || dvConfig.appName);
+  const links = {
+    whatsapp: `https://wa.me/?text=${encodedTitle}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(dvConfig.website)}`,
+    email: `mailto:?subject=${encodedTitle}&body=${encodeURIComponent('See the attached file — it was just downloaded to your device.')}`
+  };
+  if (links[target]) window.open(links[target], '_blank');
+  dvToast.show('Downloaded — attach it in the app that just opened');
+}
+
+/* ---------- 9b. Kebab dropdown menu (used by Saved files) ---------- */
+const dvDropdown = (() => {
+  const backdrop = document.getElementById('dv-dropdown-backdrop');
+  const menu = document.getElementById('dv-dropdown');
+  function open(anchorEl, items){
+    menu.innerHTML = items.map((it, i) => `
+      <button class="dv-dropdown-item ${it.danger?'dv-danger':''}" data-i="${i}">${dvIcon(it.icon)}<span>${it.label}</span></button>
+    `).join('');
+    backdrop.classList.add('dv-open');
+    menu.classList.add('dv-open');
+    const rect = anchorEl.getBoundingClientRect();
+    menu.style.left = Math.max(8, rect.right - 244) + 'px';
+    menu.style.top = (rect.bottom + 6) + 'px';
+    requestAnimationFrame(() => {
+      const mRect = menu.getBoundingClientRect();
+      if (mRect.bottom > window.innerHeight - 8){
+        menu.style.top = Math.max(8, window.innerHeight - mRect.height - 8) + 'px';
+      }
+    });
+    menu.querySelectorAll('[data-i]').forEach((btn) => {
+      btn.addEventListener('click', () => { close(); items[+btn.getAttribute('data-i')].action(); });
+    });
+  }
+  function close(){ backdrop.classList.remove('dv-open'); menu.classList.remove('dv-open'); }
+  backdrop.addEventListener('click', close);
+  return { open, close };
+})();
+
+/* ---------- 10. Save-to-library helper (shared by both studios) ---------- */
+async function dvSaveExport({ blob, kind, format, name, recipe }){
+  const id = dvUtil.uid();
+  const thumb = format === 'video' ? null : await dvUtil.blobToDataURL(blob);
+  const record = {
+    id, kind, format, name, recipe,
+    mime: blob.type, size: blob.size,
+    createdAt: Date.now(),
+    thumb,
+    dataUrl: format === 'video' ? null : thumb,
+    blob
+  };
+  await dvDB.put(record);
+  dvEmit('dv:library-changed', {});
+  return record;
+}
+
+/* ---------- 11. Home widget ---------- */
+const dvHomeWidget = (() => {
+  const container = document.getElementById('dv-view-home');
+  function render(){
+    container.innerHTML = `
+      <div class="dv-hero">
+        <h1>${dvUtil.escapeHtml(dvConfig.appName)}</h1>
+        <p>${dvUtil.escapeHtml(dvConfig.tagline)}</p>
+        <div class="dv-quickrow" style="grid-template-columns:1fr;">
+          <button class="dv-quickbtn" data-dv-nav="saved">${dvIcon('grid')}<span>Saved</span></button>
+        </div>
+      </div>
+      <div class="dv-section">
+        <div class="dv-section-title">Recent creations</div>
+        <div class="dv-recent-strip" id="dv-home-recent"></div>
+      </div>
+      <div class="dv-section dv-card">
+        <div class="dv-section-title" style="margin-bottom:6px;">How it works</div>
+        <div class="dv-muted">Design a live animated ticker or a fun sticker, render it as a GIF or short video, then share it straight to WhatsApp, Facebook or Instagram — no computer needed.</div>
+      </div>`;
+    container.querySelectorAll('[data-dv-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => dvEmit('dv:navigate', { view: btn.getAttribute('data-dv-nav') }));
+    });
+    renderRecent();
+  }
+  async function renderRecent(){
+    const wrap = container.querySelector('#dv-home-recent');
+    if (!wrap) return;
+    const items = (await dvDB.getAll()).slice(0, 8);
+    if (!items.length){
+      wrap.innerHTML = `<div class="dv-muted">Nothing yet — your first export will show up here.</div>`;
+      return;
+    }
+    wrap.innerHTML = items.map((it) => `
+      <div class="dv-recent-item">
+        ${it.thumb ? `<img class="dv-recent-thumb" src="${it.thumb}" alt="">` : `<div class="dv-recent-thumb" style="display:flex;align-items:center;justify-content:center;">${dvIcon('film')}</div>`}
+        <div class="dv-recent-name">${dvUtil.escapeHtml(it.name)}</div>
+      </div>`).join('');
+  }
+  dvOn('dv:library-changed', renderRecent);
+  return { render };
+})();
+
+const dvTickerStudio = (() => {
+  const container = document.getElementById('dv-view-ticker');
+  const CANVAS_W = 1200, CANVAS_H = 300; // Banner bar — the only format actually used
+  const state = {
+    text: localStorage.getItem('dv-ticker-text') || 'Jesus is Lord! Share the Good News today.',
+    speed: 4,           // seconds per full loop
+    direction: 'ltr',
+    fontSize: 64,
+    textColor: '#FFFFFF',
+    bgType: 'gradient',
+    bgColor1: '#1877F2',
+    bgColor2: '#0F5DC4',
+    bgImage: null,      // HTMLImageElement
+    watermarkPos: 3     // 1=left, 2=center, 3=right
+  };
+  let canvas, ctx, rafId = null, textWidthCache = 0, lastTs = 0;
+
+  function render(){
+    container.innerHTML = `
+      <div class="dv-section-title">Ticker Studio</div>
+      <div class="dv-preview-wrap"><canvas id="dv-ticker-canvas"></canvas></div>
+
+      <div class="dv-field">
+        <label class="dv-label">Message</label>
+        <textarea class="dv-textarea" id="dv-t-text" maxlength="1000">${dvUtil.escapeHtml(state.text)}</textarea>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Scroll direction</label>
+        <div class="dv-segmented" id="dv-t-dir">
+          <button data-k="ltr" class="${state.direction==='ltr'?'dv-active':''}">Right to left</button>
+          <button data-k="rtl" class="${state.direction==='rtl'?'dv-active':''}">Left to right</button>
+        </div>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Speed (seconds per loop)</label>
+        <input type="number" class="dv-input" id="dv-t-speed" min="1" max="400" step="1" value="${state.speed}">
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Text size (px)</label>
+        <input type="number" class="dv-input" id="dv-t-fs" min="19" max="200" step="1" value="${state.fontSize}">
+      </div>
+
+<div class="dv-field">
+        <label class="dv-label">Text colour</label>
+        <input type="text" class="dv-input" id="dv-t-textcolor" value="${state.textColor}" placeholder="e.g. white, #FFFFFF">
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Background</label>
+        <div class="dv-segmented" id="dv-t-bgtype">
+          <button data-k="solid" class="${state.bgType==='solid'?'dv-active':''}">Solid</button>
+          <button data-k="gradient" class="${state.bgType==='gradient'?'dv-active':''}">Gradient</button>
+          <button data-k="image" class="${state.bgType==='image'?'dv-active':''}">Photo</button>
+        </div>
+      </div>
+
+      <div class="dv-field" id="dv-t-bgcolors">
+        <label class="dv-label">Background colour${state.bgType==='gradient' ? 's' : ''}</label>
+        <div style="display:flex;gap:12px;">
+          <input type="text" class="dv-input" id="dv-t-bg1" value="${state.bgColor1}" placeholder="e.g. black, #000000">
+          ${state.bgType==='gradient' ? `<input type="text" class="dv-input" id="dv-t-bg2" value="${state.bgColor2}" placeholder="e.g. blue, #0000FF">` : ''}
+        </div>
+      </div>
+      
+      <div class="dv-field" id="dv-t-bgimage-wrap" style="${state.bgType==='image' ? '' : 'display:none;'}">
+        <label class="dv-label">Photo</label>
+        <input type="file" accept="image/*" class="dv-input" id="dv-t-bgfile" style="padding:10px;">
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Watermark position (1=Left, 2=Center, 3=Right)</label>
+        <input type="number" class="dv-input" id="dv-t-wmpos" min="1" max="3" value="${state.watermarkPos}">
+      </div>
+
+      <div class="dv-btn-row" style="margin-top:8px;">
+        <button class="dv-btn dv-btn-secondary" id="dv-t-save" style="flex:0 0 auto;padding:0 14px;" title="Save Project">${dvIcon('save')}</button>
+        <button class="dv-btn dv-btn-secondary" id="dv-t-export-gif">${dvIcon('image')} GIF</button>
+        <button class="dv-btn dv-btn-primary" id="dv-t-export-video">${dvIcon('film')} Video</button>
+      </div>`;
+
+    bindControls();
+    setupCanvas();
+    startLive();
+  }
+
+  function bindControls(){
+    container.querySelector('#dv-t-text').addEventListener('input', (e) => { 
+      state.text = e.target.value; 
+      localStorage.setItem('dv-ticker-text', state.text);
+      measureText(); 
+    });
+    container.querySelectorAll('#dv-t-dir button').forEach((b) => b.addEventListener('click', () => {
+      state.direction = b.getAttribute('data-k');
+      container.querySelectorAll('#dv-t-dir button').forEach((x) => x.classList.toggle('dv-active', x===b));
+    }));
+    container.querySelector('#dv-t-speed').addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value);
+      if (!isNaN(v)) state.speed = dvUtil.clamp(v, 1, 400);
+    });
+    container.querySelector('#dv-t-fs').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      if (!isNaN(v)){
+        state.fontSize = dvUtil.clamp(v, 19, 200);
+        measureText();
+      }
+    });
+    
+    container.querySelector('#dv-t-textcolor').addEventListener('input', (e) => { state.textColor = dvUtil.parseColor(e.target.value, '#FFFFFF'); });
+    container.querySelectorAll('#dv-t-bgtype button').forEach((b) => b.addEventListener('click', () => {
+      state.bgType = b.getAttribute('data-k'); render();
+    }));
+    const bg1 = container.querySelector('#dv-t-bg1');
+    if (bg1) bg1.addEventListener('input', (e) => { state.bgColor1 = dvUtil.parseColor(e.target.value, '#1877F2'); });
+    const bg2 = container.querySelector('#dv-t-bg2');
+    if (bg2) bg2.addEventListener('input', (e) => { state.bgColor2 = dvUtil.parseColor(e.target.value, '#0F5DC4'); });
+    const bgfile = container.querySelector('#dv-t-bgfile');
+    if (bgfile) bgfile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => { state.bgImage = img; };
+      img.src = URL.createObjectURL(file);
+    });
+    container.querySelector('#dv-t-wmpos').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      if (v >= 1 && v <= 3) state.watermarkPos = v;
+    });
+    
+    container.querySelector('#dv-t-export-gif').addEventListener('click', exportGIF);
+    container.querySelector('#dv-t-export-video').addEventListener('click', exportVideo);
+    container.querySelector('#dv-t-save').addEventListener('click', async () => {
+      dvSpinner.show('Saving project…');
+      const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+      const name = `DV-Graphics_Ticker_${dvUtil.timestampName()}`;
+      await dvSaveExport({ blob, kind: 'ticker', format: 'project', name, recipe: { ...state, bgImage: null } });
+      dvSpinner.hide();
+      dvToast.show('Saved to your library!');
+    });
+  }
+
+  function setupCanvas(){
+    canvas = container.querySelector('#dv-ticker-canvas');
+    canvas.width = CANVAS_W; canvas.height = CANVAS_H;
+    ctx = canvas.getContext('2d');
+    measureText();
+  }
+
+  function measureText(){
+    if (!ctx) return;
+    ctx.font = `700 ${state.fontSize}px Roboto, sans-serif`;
+    textWidthCache = ctx.measureText(state.text).width;
+  }
+
+  function drawBackground(w, h){
+    if (state.bgType === 'image' && state.bgImage){
+      const img = state.bgImage;
+      const scale = Math.max(w / img.width, h / img.height);
+      const dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, (w-dw)/2, (h-dh)/2, dw, dh);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(0, 0, w, h);
+    } else if (state.bgType === 'gradient'){
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, state.bgColor1);
+      g.addColorStop(1, state.bgColor2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      ctx.fillStyle = state.bgColor1;
+      ctx.fillRect(0, 0, w, h);
+    }
+  }
+
+  function drawFrame(progress){
+    const w = canvas.width, h = canvas.height;
+    drawBackground(w, h);
+    ctx.font = `700 ${state.fontSize}px Roboto, sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = state.textColor;
+    const gap = state.fontSize * 3;
+    const cycle = textWidthCache + gap;
+    const dir = state.direction === 'ltr' ? -1 : 1;
+    const startX = state.direction === 'ltr' ? w : -textWidthCache;
+    let x = startX + dir * progress * cycle;
+    const y = h / 2;
+    for (let x0 = x - cycle * 3; x0 < w + cycle * 3; x0 += cycle){
+      ctx.fillText(state.text, x0, y);
+    }
+    dvDrawWatermark(ctx, w, h, dvConfig.ministryName, state.watermarkPos, Math.max(19, Math.round(state.fontSize*0.4)), h - 20);
+  }
+  function startLive(){
+    cancelAnimationFrame(rafId);
+    lastTs = 0;
+    function loop(ts){
+      if (!lastTs) lastTs = ts;
+      const elapsed = (ts - lastTs) / 1000;
+      const loopDur = state.speed;
+      const progress = (elapsed % loopDur) / loopDur;
+      drawFrame(progress);
+      rafId = requestAnimationFrame(loop);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+  function stopLive(){ cancelAnimationFrame(rafId); rafId = null; }
+
+  async function exportGIF(){
+    stopLive();
+    dvSpinner.show('Rendering GIF…');
+    try{
+      const frameCount = 36;
+      const blob = await dvRecorder.captureGIF(canvas, drawFrame, {
+        frameCount, delay: Math.round((state.speed*1000)/frameCount), quality: 10,
+        onProgress: (pct) => dvSpinner.update(`Rendering GIF… ${pct}%`)
+      });
+      const name = `DV-Graphics_Ticker_${dvUtil.timestampName()}.gif`;
+      await dvSaveExport({ blob, kind: 'ticker', format: 'gif', name, recipe: { ...state, bgImage: null } });
+      dvSpinner.hide();
+      dvShareSheet.open({ blob, filename: name, mime: 'image/gif', title: 'My DV-Graphics ticker' });
+    } catch (err){
+      dvSpinner.hide();
+      dvToast.show('Could not render the GIF — please try again');
+    } finally { startLive(); }
+  }
+
+  async function exportVideo(){
+    dvSpinner.show('Recording video…');
+    try{
+      lastTs = 0;
+      const blob = await dvRecorder.captureWebM(canvas, (elapsedMs) => {
+        const loopDur = state.speed * 1000;
+        const progress = (elapsedMs % loopDur) / loopDur;
+        drawFrame(progress);
+      }, { durationMs: Math.max(3000, state.speed*1000*2), fps: 30 });
+      const name = `DV-Graphics_Ticker_${dvUtil.timestampName()}.webm`;
+      await dvSaveExport({ blob, kind: 'ticker', format: 'video', name, recipe: { ...state, bgImage: null } });
+      dvSpinner.hide();
+      dvShareSheet.open({ blob, filename: name, mime: blob.type, title: 'My DV-Graphics ticker' });
+    } catch (err){
+      dvSpinner.hide();
+      dvToast.show('Could not record the video — please try again');
+    } finally { startLive(); }
+  }
+
+  dvOn('dv:edit-recipe', (e) => {
+    const rec = e.detail;
+    if (rec.kind !== 'ticker') return;
+    Object.assign(state, rec.recipe);
+    dvEmit('dv:navigate', { view: 'ticker' });
+  });
+
+  return { render, stopLive, startLive };
+})();
+
+const dvStickerStudio = (() => {
+  const container = document.getElementById('dv-view-sticker');
+  const SIZE = 720;
+  const CHROMA = '#FF00FF';
+  const state = {
+    text: localStorage.getItem('dv-sticker-text') || 'Blessed!',
+    iconKey: '🙏',
+    shape: 'rounded',
+    bgType: 'gradient',
+    bgColor1: '#1877F2',
+    bgColor2: '#0F5DC4',
+    textColor: '#FFFFFF',
+    borderEnabled: true,
+    borderColor: '#FFFFFF',
+    fontSize: 46,
+    animation: 'bounce',
+    watermarkPos: 2
+  };
+  const ICONS = ['🙏','📝','🛐','✝️','💯','🔥','✅','🎹','🎤','💜','🙌','🎷','🎻','🎉','❤️','💝','♥️','💟','💚','💛','🧡','🖐️','✍️','✨','🎁','🎇','🎆'];
+  const ANIMATIONS = [
+    'none','bounce','pulse','fade','slide','rotate','shake','flip',
+    'float','heartbeat','swing','wobble','breathe','sway','flash',
+    'jump','rubberband','spin_fast','spin_back','nod',
+    'typewriter','neon_glow','glitch','pop_zoom','rainbow',
+    'zoom_pulse','orbit','elastic_pop','shimmer_slide','wiggle_fast','drift','tilt_wave','confetti_drop',
+    'wave_flow','squeeze','bounce_fade','roll','blink','levitate','shockwave','sidestep','corkscrew','peekaboo'
+  ];
+  let canvas, ctx, rafId = null;
+
+  function render(){
+    container.innerHTML = `
+      <div class="dv-section-title">Sticker Studio</div>
+      <div class="dv-preview-wrap"><canvas id="dv-sticker-canvas"></canvas></div>
+
+      <div class="dv-field">
+        <label class="dv-label">Caption</label>
+    <textarea class="dv-textarea" id="dv-s-text" maxlength="1000">${dvUtil.escapeHtml(state.text)}</textarea>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Icon (Emoji)</label>
+        <input type="text" class="dv-input" id="dv-s-icon-input" value="${dvUtil.escapeHtml(state.iconKey)}" placeholder="Type or pick an emoji">
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Shape</label>
+        <select class="dv-select" id="dv-s-shape">
+          <option value="rounded" ${state.shape==='rounded'?'selected':''}>Rounded</option>
+          <option value="circle" ${state.shape==='circle'?'selected':''}>Circle</option>
+          <option value="bubble" ${state.shape==='bubble'?'selected':''}>Speech Bubble</option>
+          <option disabled>──────────</option>
+          <option value="thought" ${state.shape==='thought'?'selected':''}>Thought Cloud</option>
+          <option value="burst" ${state.shape==='burst'?'selected':''}>Shout / Burst</option>
+          <option value="shield" ${state.shape==='shield'?'selected':''}>Shield</option>
+          <option value="star" ${state.shape==='star'?'selected':''}>Star</option>
+          <option value="heart" ${state.shape==='heart'?'selected':''}>Heart</option>
+          <option value="hexagon" ${state.shape==='hexagon'?'selected':''}>Hexagon</option>
+          <option disabled>──────────</option>
+         <option value="speech_classic" ${state.shape==='speech_classic'?'selected':''}>Classic Speech</option>
+          <option value="speech_oval" ${state.shape==='speech_oval'?'selected':''}>Oval Speech</option>
+          <option value="speech_sharp" ${state.shape==='speech_sharp'?'selected':''}>Sharp Quote</option>
+          <option value="speech_burst" ${state.shape==='speech_burst'?'selected':''}>Comic Burst</option>
+          <option value="speech_cloud" ${state.shape==='speech_cloud'?'selected':''}>Thought Cloud</option>
+          <option value="speech_zigzag" ${state.shape==='speech_zigzag'?'selected':''}>Shout Zigzag</option>
+          <option value="speech_ribbon" ${state.shape==='speech_ribbon'?'selected':''}>Ribbon Banner</option>
+          <option value="speech_puzzle" ${state.shape==='speech_puzzle'?'selected':''}>Double Bubble</option>
+          <option value="speech_scallop" ${state.shape==='speech_scallop'?'selected':''}>Scalloped Cloud</option>
+          <option value="speech_arrow" ${state.shape==='speech_arrow'?'selected':''}>Tooltip Arrow</option>
+          <option value="speech_widebox" ${state.shape==='speech_widebox'?'selected':''}>Wide Box (edge-to-edge)</option>
+          <option value="speech_fulloval" ${state.shape==='speech_fulloval'?'selected':''}>Full Oval (edge-to-edge)</option>
+          <option value="speech_edgecloud" ${state.shape==='speech_edgecloud'?'selected':''}>Big Cloud (edge-to-edge)</option>
+          <option value="speech_fullribbon" ${state.shape==='speech_fullribbon'?'selected':''}>Full Ribbon (edge-to-edge)</option>
+          <option value="speech_giantburst" ${state.shape==='speech_giantburst'?'selected':''}>Giant Burst (edge-to-edge)</option>
+         </select>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Background</label>
+        <div class="dv-segmented" id="dv-s-bgtype">
+          <button data-k="solid" class="${state.bgType==='solid'?'dv-active':''}">Solid</button>
+          <button data-k="gradient" class="${state.bgType==='gradient'?'dv-active':''}">Gradient</button>
+          <button data-k="transparent" class="${state.bgType==='transparent'?'dv-active':''}">Transparent</button>
+        </div>
+      </div>
+
+      <div class="dv-field" id="dv-s-bgcolors" style="${state.bgType==='transparent'?'display:none;':''}">
+        <label class="dv-label">Background colour${state.bgType==='gradient' ? 's' : ''}</label>
+        <div style="display:flex;gap:12px;">
+          <input type="text" class="dv-input" id="dv-s-bg1" value="${state.bgColor1}" placeholder="e.g. black, #000000">
+          ${state.bgType==='gradient' ? `<input type="text" class="dv-input" id="dv-s-bg2" value="${state.bgColor2}" placeholder="e.g. blue, #0000FF">` : ''}
+        </div>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Text colour</label>
+        <input type="text" class="dv-input" id="dv-s-textcolor" value="${state.textColor}" placeholder="e.g. white, #FFFFFF">
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Animation</label>
+        <select class="dv-select" id="dv-s-anim">
+          ${ANIMATIONS.map((k) => `<option value="${k}" ${k===state.animation?'selected':''}>${(k[0].toUpperCase()+k.slice(1)).replace(/_/g,' ')}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Watermark position (1=Left, 2=Center, 3=Right)</label>
+        <input type="number" class="dv-input" id="dv-s-wmpos" min="1" max="3" value="${state.watermarkPos}">
+      </div>
+
+      <div class="dv-btn-row" style="margin-top:8px;">
+        <button class="dv-btn dv-btn-secondary" id="dv-s-save" style="flex:0 0 auto;padding:0 14px;" title="Save Project">${dvIcon('save')}</button>
+        <button class="dv-btn dv-btn-secondary" id="dv-s-export-png">PNG</button>
+        <button class="dv-btn dv-btn-secondary" id="dv-s-export-gif">GIF</button>
+        <button class="dv-btn dv-btn-primary" id="dv-s-export-video">Video</button>
+      </div>`;
+
+    bindControls();
+    setupCanvas();
+    startLive();
+  }
+
+  function bindControls(){
+    container.querySelector('#dv-s-text').addEventListener('input', (e) => { 
+      state.text = e.target.value; 
+      localStorage.setItem('dv-sticker-text', state.text);
+    });
+    container.querySelector('#dv-s-icon-input').addEventListener('input', (e) => {
+      state.iconKey = e.target.value;
+    });
+    container.querySelector('#dv-s-shape').addEventListener('change', (e) => { 
+      state.shape = e.target.value; 
+    });
+    container.querySelectorAll('#dv-s-bgtype button').forEach((b) => b.addEventListener('click', () => {
+      state.bgType = b.getAttribute('data-k'); render();
+    }));
+    const bg1 = container.querySelector('#dv-s-bg1');
+    if (bg1) bg1.addEventListener('input', (e) => { state.bgColor1 = dvUtil.parseColor(e.target.value, '#1877F2'); });
+    const bg2 = container.querySelector('#dv-s-bg2');
+    if (bg2) bg2.addEventListener('input', (e) => { state.bgColor2 = dvUtil.parseColor(e.target.value, '#0F5DC4'); });
+    container.querySelector('#dv-s-textcolor').addEventListener('input', (e) => { state.textColor = dvUtil.parseColor(e.target.value, '#FFFFFF'); });
+    container.querySelector('#dv-s-anim').addEventListener('change', (e) => { state.animation = e.target.value; });
+    container.querySelector('#dv-s-wmpos').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      if (v >= 1 && v <= 3) state.watermarkPos = v;
+    });
+    
+   container.querySelector('#dv-s-export-png').addEventListener('click', exportPNG);
+    container.querySelector('#dv-s-export-gif').addEventListener('click', exportGIF);
+    container.querySelector('#dv-s-export-video').addEventListener('click', exportVideo);
+    container.querySelector('#dv-s-save').addEventListener('click', async () => {
+      dvSpinner.show('Saving project…');
+      drawFrame(0, { chroma: false });
+      const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+      const name = `DV-Graphics_Sticker_${dvUtil.timestampName()}`;
+      await dvSaveExport({ blob, kind: 'sticker', format: 'project', name, recipe: { ...state } });
+      dvSpinner.hide();
+      dvToast.show('Saved to your library!');
+    });
+  }
+
+  function setupCanvas(){
+    canvas = container.querySelector('#dv-sticker-canvas');
+    canvas.width = SIZE; canvas.height = SIZE;
+    ctx = canvas.getContext('2d');
+  }
+
+  function shapePath(w, h){
+    const vectors = {
+      speech_classic: 'M 40 40 h 640 a 40 40 0 0 1 40 40 v 400 a 40 40 0 0 1 -40 40 h -400 l -140 120 l 50 -120 h -150 a 40 40 0 0 1 -40 -40 v -400 a 40 40 0 0 1 40 -40 z',
+      speech_oval: 'M 360 40 C 600 40 700 160 700 300 C 700 440 600 560 360 560 C 280 560 200 540 140 500 C 80 540 40 620 40 620 C 60 560 60 500 80 460 C 30 410 20 350 20 300 C 20 160 120 40 360 40 Z',
+      speech_sharp: 'M 40 40 L 680 40 L 680 540 L 400 540 L 300 680 L 250 540 L 40 540 Z',
+      speech_burst: 'M 360 20 L 420 120 L 540 80 L 520 200 L 660 220 L 580 320 L 700 420 L 580 480 L 640 600 L 520 560 L 460 680 L 360 580 L 260 680 L 200 560 L 80 600 L 140 480 L 20 420 L 140 320 L 60 220 L 200 200 L 180 80 L 300 120 Z',
+      speech_cloud: 'M 220 180 C 220 100 340 100 380 140 C 440 60 580 100 600 200 C 680 200 720 300 660 380 C 720 480 600 560 520 520 C 480 600 320 600 280 520 C 180 580 60 480 120 380 C 40 320 80 180 180 200 C 180 160 200 140 220 180 Z M 160 600 A 30 30 0 1 1 160 660 A 30 30 0 1 1 160 600 Z M 100 680 A 15 15 0 1 1 100 710 A 15 15 0 1 1 100 680 Z',
+      speech_zigzag: 'M 40 100 L 90 60 L 140 100 L 190 60 L 240 100 L 290 60 L 340 100 L 390 60 L 440 100 L 490 60 L 540 100 L 590 60 L 640 100 L 680 140 L 680 460 L 630 500 L 580 460 L 530 500 L 480 460 L 430 500 L 380 460 L 330 500 L 280 460 L 230 500 L 180 460 L 130 500 L 80 460 L 40 500 Z',
+      speech_ribbon: 'M 40 260 L 100 220 L 620 220 L 680 260 L 680 340 L 640 380 L 680 420 L 680 460 L 620 500 L 100 500 L 40 460 L 80 420 L 40 380 Z',
+      speech_puzzle: 'M 60 380 L 460 380 L 460 550 L 60 550 Z M 140 120 L 620 120 L 620 290 L 140 290 Z',
+      speech_scallop: 'M 360 60 C 420 60 460 90 460 90 C 460 90 500 70 540 100 C 540 100 560 140 560 140 C 560 140 610 150 620 190 C 620 190 610 230 610 230 C 610 230 650 260 640 300 C 640 300 610 330 610 330 C 610 330 630 380 600 410 C 600 410 560 420 560 420 C 560 420 560 470 520 490 C 520 490 480 470 480 470 C 480 470 450 510 400 510 C 400 510 370 480 370 480 C 370 480 330 510 280 500 C 280 500 260 460 260 460 C 260 460 210 470 180 440 C 180 440 180 400 180 400 C 180 400 130 390 120 350 C 120 350 140 310 140 310 C 140 310 100 280 110 240 C 110 240 150 220 150 220 C 150 220 140 170 180 140 C 180 140 220 150 220 150 C 220 150 240 100 290 90 C 290 90 320 120 320 120 C 320 120 330 70 360 60 Z',
+      speech_arrow: 'M 100 100 L 620 100 L 620 460 L 220 460 L 160 560 L 160 460 L 100 460 Z',
+      speech_widebox: 'M 30 30 h 660 a 20 20 0 0 1 20 20 v 540 a 20 20 0 0 1 -20 20 h -560 l -80 60 l 20 -60 h -60 a 20 20 0 0 1 -20 -20 v -540 a 20 20 0 0 1 20 -20 z',
+      speech_fulloval: 'M 360 20 C 580 20 700 140 700 300 C 700 440 610 560 400 590 L 300 690 L 320 580 C 130 550 20 440 20 300 C 20 140 140 20 360 20 Z',
+      speech_edgecloud: 'M 130 100 C 130 40 260 40 300 90 C 340 20 480 30 520 100 C 620 90 680 170 660 250 C 700 280 700 360 650 400 C 690 450 660 540 580 560 C 570 620 470 660 400 620 C 350 680 220 670 190 610 C 100 620 40 550 60 480 C 10 440 20 350 80 310 C 60 240 100 150 130 100 Z',
+      speech_fullribbon: 'M 20 220 L 90 160 L 630 160 L 700 220 L 700 500 L 630 560 L 90 560 L 20 500 Z',
+      speech_giantburst: 'M 360 10 L 440 140 L 590 80 L 560 240 L 700 260 L 610 380 L 700 500 L 560 500 L 590 660 L 440 580 L 360 710 L 280 580 L 130 660 L 160 500 L 20 500 L 110 380 L 20 260 L 160 240 L 130 80 L 280 140 Z'
     };
+    if (vectors[state.shape]) return new Path2D(vectors[state.shape]);
 
-    loadQ();
+    ctx.beginPath();
+    if (state.shape === 'circle'){
+      ctx.arc(w/2, h/2, w/2 - 10, 0, Math.PI*2);
+    } else if (state.shape === 'bubble'){
+      const r = 48, pad = 10;
+      ctx.moveTo(pad+r, pad);
+      ctx.lineTo(w-pad-r, pad);
+      ctx.quadraticCurveTo(w-pad, pad, w-pad, pad+r);
+      ctx.lineTo(w-pad, h-pad-r-60);
+      ctx.quadraticCurveTo(w-pad, h-pad-60, w-pad-r, h-pad-60);
+      ctx.lineTo(pad+80, h-pad-60);
+      ctx.lineTo(pad+40, h-pad);
+      ctx.lineTo(pad+60, h-pad-60);
+      ctx.lineTo(pad+r, h-pad-60);
+      ctx.quadraticCurveTo(pad, h-pad-60, pad, h-pad-r-60);
+      ctx.lineTo(pad, pad+r);
+      ctx.quadraticCurveTo(pad, pad, pad+r, pad);
+    } else if (state.shape === 'thought'){
+      ctx.moveTo(w/2 - 100, h - 80);
+      ctx.bezierCurveTo(w/2 - 250, h - 80, w/2 - 300, h/2 + 50, w/2 - 250, h/2);
+      ctx.bezierCurveTo(w/2 - 350, h/2 - 150, w/2 - 150, 40, w/2, 60);
+      ctx.bezierCurveTo(w/2 + 150, 40, w/2 + 350, h/2 - 150, w/2 + 250, h/2);
+      ctx.bezierCurveTo(w/2 + 300, h/2 + 50, w/2 + 250, h - 80, w/2 + 100, h - 80);
+    } else if (state.shape === 'burst'){
+      const cx = w/2, cy = h/2, spikes = 14, outer = w/2 - 15, inner = outer * 0.75;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outer : inner;
+        const a = (i * Math.PI) / spikes;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    } else if (state.shape === 'shield'){
+      const pad = 20;
+      ctx.moveTo(w/2, pad + 20);
+      ctx.lineTo(w - pad - 20, pad + 60);
+      ctx.quadraticCurveTo(w - pad - 20, h/2 + 150, w/2, h - pad);
+      ctx.quadraticCurveTo(pad + 20, h/2 + 150, pad + 20, pad + 60);
+    } else if (state.shape === 'star'){
+      const cx = w/2, cy = h/2, spikes = 5, outer = w/2 - 20, inner = outer * 0.45;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outer : inner;
+        const a = (i * Math.PI) / spikes - Math.PI / 2;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    } else if (state.shape === 'heart'){
+      ctx.moveTo(w/2, h/2 - 80);
+      ctx.bezierCurveTo(w/2, h/2 - 150, w/2 - 150, h/2 - 250, w/2 - 300, h/2 - 120);
+      ctx.bezierCurveTo(w/2 - 350, h/2 + 50, w/2 - 150, h/2 + 200, w/2, h - 80);
+      ctx.bezierCurveTo(w/2 + 150, h/2 + 200, w/2 + 350, h/2 + 50, w/2 + 300, h/2 - 120);
+      ctx.bezierCurveTo(w/2 + 150, h/2 - 250, w/2, h/2 - 150, w/2, h/2 - 80);
+    } else if (state.shape === 'hexagon'){
+      const cx = w/2, cy = h/2, r = w/2 - 20;
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + Math.PI / 6;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    } else {
+      const r = 64, pad = 10;
+      ctx.moveTo(pad+r, pad);
+      ctx.arcTo(w-pad, pad, w-pad, h-pad, r);
+      ctx.arcTo(w-pad, h-pad, pad, h-pad, r);
+      ctx.arcTo(pad, h-pad, pad, pad, r);
+      ctx.arcTo(pad, pad, w-pad, pad, r);
+    }
+    ctx.closePath();
+    return null;
+  }
+
+  function animTransform(t){
+    switch (state.animation){
+      case 'bounce': return { scale: 1, opacity: 1, dy: -Math.abs(Math.sin(t*Math.PI))*36, dx: 0 };
+      case 'pulse': return { scale: 1 + Math.sin(t*Math.PI*2)*0.08, opacity: 1, dy: 0, dx: 0 };
+      case 'fade': return { scale: 1, opacity: 0.35 + Math.abs(Math.sin(t*Math.PI))*0.65, dy: 0, dx: 0 };
+      case 'slide': return { scale: 1, opacity: 1, dy: 0, dx: Math.sin(t*Math.PI*2)*30 };
+      case 'rotate': return { scale: 1, opacity: 1, dy: 0, dx: 0, rotate: t*Math.PI*2 };
+      case 'shake': return { scale: 1, opacity: 1, dy: 0, dx: Math.sin(t*Math.PI*8)*14 };
+      case 'flip': return { scale: 1, scaleX: Math.cos(t*Math.PI*2), opacity: 1, dy: 0, dx: 0 };
+      
+      case 'float': return { scale: 1, opacity: 1, dy: Math.sin(t*Math.PI*2)*20, dx: 0 };
+      case 'heartbeat': return { scale: 1 + (Math.sin(t*Math.PI*4) > 0 ? Math.sin(t*Math.PI*4)*0.18 : 0), opacity: 1, dy: 0, dx: 0 };
+      case 'swing': return { scale: 1, opacity: 1, dy: 0, dx: 0, rotate: Math.sin(t*Math.PI*2)*0.5 };
+      case 'wobble': return { scale: 1, opacity: 1, dy: 0, dx: Math.sin(t*Math.PI*2)*20, rotate: Math.cos(t*Math.PI*2)*0.3 };
+      case 'breathe': return { scale: 1 + Math.sin(t*Math.PI*2)*0.15, opacity: 1, dy: 0, dx: 0 };
+      case 'sway': return { scale: 1, opacity: 1, dy: 0, dx: Math.sin(t*Math.PI*2)*40 };
+      case 'flash': return { scale: 1, opacity: Math.floor(t*8) % 2 === 0 ? 1 : 0, dy: 0, dx: 0 };
+      case 'jump': return { scale: 1, opacity: 1, dy: t < 0.5 ? -Math.sin(t*Math.PI*2)*45 : 0, dx: 0 };
+      case 'rubberband': return { scale: 1 - Math.sin(t*Math.PI*4)*0.15, scaleX: 1 + Math.sin(t*Math.PI*4)*0.25, opacity: 1, dy: 0, dx: 0 };
+      case 'spin_fast': return { scale: 1, opacity: 1, dy: 0, dx: 0, rotate: t*Math.PI*4 };
+      case 'spin_back': return { scale: 1, opacity: 1, dy: 0, dx: 0, rotate: Math.sin(t*Math.PI*2)*Math.PI };
+      case 'nod': return { scale: 1, opacity: 1, dy: 0, dx: 0, rotate: Math.abs(Math.sin(t*Math.PI*2))*0.4 };
+      case 'glitch': return { scale: 1, opacity: 1, dy: 0, dx: Math.sin(t*Math.PI*60) * (Math.sin(t*Math.PI*4)>0 ? 10 : 0) };
+      case 'pop_zoom': return { scale: t < 0.1 ? t*12 : (t < 0.2 ? 1.2 - (t-0.1)*2 : 1), opacity: t < 0.05 ? 0 : 1, dy: 0, dx: 0 };
+      case 'zoom_pulse': return { scale: 1 + Math.abs(Math.sin(t*Math.PI*3))*0.25, opacity: 1, dy: 0, dx: 0 };
+      case 'orbit': return { scale: 1, opacity: 1, dx: Math.cos(t*Math.PI*2)*30, dy: Math.sin(t*Math.PI*2)*30 };
+      case 'elastic_pop': return { scale: t < 0.15 ? 1 + Math.sin(t*Math.PI/0.15)*0.4 : 1, opacity: 1, dy: 0, dx: 0 };
+      case 'shimmer_slide': return { scale: 1, opacity: 0.6 + 0.4*Math.abs(Math.sin(t*Math.PI*2)), dx: (t-0.5)*20, dy: 0 };
+      case 'wiggle_fast': return { scale: 1, opacity: 1, dy: 0, dx: Math.sin(t*Math.PI*16)*6, rotate: Math.sin(t*Math.PI*16)*0.05 };
+      case 'drift': return { scale: 1, opacity: 1, dx: Math.sin(t*Math.PI*2)*15, dy: Math.cos(t*Math.PI*2)*15 };
+      case 'tilt_wave': return { scale: 1, opacity: 1, dy: Math.sin(t*Math.PI*2)*10, dx: 0, rotate: Math.sin(t*Math.PI*2)*0.25 };
+      case 'confetti_drop': return { scale: 1, opacity: 1, dy: ((t*200) % 200) - 100, dx: Math.sin(t*Math.PI*10)*20 };
+      case 'wave_flow': return { scale: 1, opacity: 1, dy: Math.sin(t*Math.PI*4)*18, dx: Math.cos(t*Math.PI*2)*10 };
+      case 'squeeze': return { scale: 1, scaleX: 1 + Math.sin(t*Math.PI*4)*0.3, opacity: 1, dy: 0, dx: 0 };
+      case 'bounce_fade': return { scale: 1, opacity: 0.5 + Math.abs(Math.sin(t*Math.PI))*0.5, dy: -Math.abs(Math.sin(t*Math.PI*2))*30, dx: 0 };
+      case 'roll': return { scale: 1, opacity: 1, dx: Math.sin(t*Math.PI*2)*40, dy: 0, rotate: t*Math.PI*4 };
+      case 'blink': return { scale: 1, opacity: (t % 0.5) < 0.08 ? 0.1 : 1, dy: 0, dx: 0 };
+      case 'levitate': return { scale: 1 + Math.sin(t*Math.PI*2)*0.06, opacity: 1, dy: Math.sin(t*Math.PI*2)*-22, dx: 0 };
+      case 'shockwave': return { scale: 1 + Math.max(0, Math.sin((t-0.5)*Math.PI*2))*0.5*(t>0.45&&t<0.55?1:0.15), opacity: 1, dy: 0, dx: 0 };
+      case 'sidestep': return { scale: 1, opacity: 1, dy: 0, dx: Math.sign(Math.sin(t*Math.PI*4))*20 };
+      case 'corkscrew': return { scale: 1 + Math.sin(t*Math.PI*2)*0.2, opacity: 1, dy: 0, dx: 0, rotate: t*Math.PI*6 };
+      case 'peekaboo': return { scale: 1, opacity: Math.abs(Math.sin(t*Math.PI)), dy: (1-Math.abs(Math.sin(t*Math.PI)))*40, dx: 0 };
+      
+      default: return { scale: 1, opacity: 1, dy: 0, dx: 0 };
+    }
+  }
+
+  function drawFrame(t, opts){
+    opts = opts || {};
+    const useChroma = !!opts.chroma;
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const bgIsTransparent = state.bgType === 'transparent';
+
+    ctx.save();
+    const clipPath = shapePath(w, h);
+    if (clipPath) { ctx.clip(clipPath); } else { ctx.clip(); }
+    if (bgIsTransparent){
+      if (useChroma){ ctx.fillStyle = CHROMA; ctx.fillRect(0,0,w,h); }
+    } else if (state.bgType === 'gradient'){
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, state.bgColor1); g.addColorStop(1, state.bgColor2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    } else {
+      ctx.fillStyle = state.bgColor1; ctx.fillRect(0, 0, w, h);
+    }
+    ctx.restore();
+
+    if (state.borderEnabled && !bgIsTransparent){
+      ctx.save();
+      const strokePath = shapePath(w, h);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = state.borderColor;
+      if (strokePath) { ctx.stroke(strokePath); } else { ctx.stroke(); }
+      ctx.restore();
+    }
+
+    const tr = animTransform(t);
+    ctx.save();
+    ctx.globalAlpha = tr.opacity;
+    ctx.translate(w/2 + (tr.dx||0), h/2 - 40 + tr.dy);
+    if (tr.rotate) ctx.rotate(tr.rotate);
+    ctx.scale(tr.scaleX != null ? tr.scaleX : tr.scale, tr.scale);
+    drawIcon(state.iconKey, 0, 0, 160);
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    ctx.font = `700 ${Math.max(19, state.fontSize)}px Roboto, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    
+    if (state.animation === 'rainbow') {
+      ctx.fillStyle = `hsl(${Math.floor(t * 360)}, 100%, 65%)`;
+    } else {
+      ctx.fillStyle = state.textColor;
+    }
+
+    if (state.animation === 'neon_glow') {
+      ctx.shadowColor = state.textColor;
+      ctx.shadowBlur = 15 + Math.sin(t * Math.PI * 4) * 10;
+    }
+    
+    let drawText = state.text;
+    if (state.animation === 'typewriter') {
+      const charCount = Math.floor(drawText.length * t);
+      drawText = drawText.slice(0, charCount);
+    }
+
+    const maxCapW = w - 80, maxCapH = h - (h/2 + 170) - 70;
+    let capSize = Math.max(19, state.fontSize);
+    const wrapCaption = (size) => {
+      ctx.font = `700 ${size}px Roboto, sans-serif`;
+      const lines = [];
+      drawText.split('\n').forEach((para) => {
+        let line = '';
+        para.split(/\s+/).filter(Boolean).forEach((word) => {
+          const test = line ? line + ' ' + word : word;
+          if (ctx.measureText(test).width > maxCapW && line) { lines.push(line); line = word; }
+          else { line = test; }
+        });
+        lines.push(line);
+      });
+      return lines;
+    };
+    let capLines = wrapCaption(capSize);
+    while (capLines.length * capSize * 1.2 > maxCapH && capSize > 19){
+      capSize -= 2;
+      capLines = wrapCaption(capSize);
+    }
+    const maxLines = Math.max(1, Math.floor(maxCapH / (capSize * 1.2)));
+    if (capLines.length > maxLines){
+      capLines = capLines.slice(0, maxLines);
+      capLines[maxLines - 1] = capLines[maxLines - 1].slice(0, -1) + '…';
+    }
+    ctx.font = `700 ${capSize}px Roboto, sans-serif`;
+    const lineHeight = capSize * 1.2;
+    const startY = (h / 2 + 170) - ((capLines.length - 1) * lineHeight) / 2;
+    capLines.forEach((line, index) => {
+      ctx.fillText(line, w / 2, startY + (index * lineHeight));
+    });
+    dvDrawWatermark(ctx, w, h, dvConfig.ministryName, state.watermarkPos, 30, h - 30);
+  }
+
+  function drawIcon(emoji, cx, cy, size){
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `${size}px "Noto Color Emoji","Segoe UI Emoji","Apple Color Emoji",sans-serif`;
+    ctx.fillText(emoji, cx, cy);
+    ctx.restore();
+  }
+
+  function startLive(){
+    cancelAnimationFrame(rafId);
+    const start = performance.now();
+    const loopDur = 1800;
+    function loop(ts){
+      const t = ((ts - start) % loopDur) / loopDur;
+      drawFrame(t, { chroma: false });
+      rafId = requestAnimationFrame(loop);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+  function stopLive(){ cancelAnimationFrame(rafId); rafId = null; }
+
+  async function exportPNG(){
+    stopLive();
+    dvSpinner.show('Rendering PNG…');
+    try{
+      drawFrame(0, { chroma: false });
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const name = `DV-Graphics_Sticker_${dvUtil.timestampName()}.png`;
+      await dvSaveExport({ blob, kind: 'sticker', format: 'png', name, recipe: { ...state } });
+      dvSpinner.hide();
+      dvShareSheet.open({ blob, filename: name, mime: 'image/png', title: 'My DV-Graphics sticker' });
+    } catch (err){
+      dvSpinner.hide();
+      dvToast.show('Could not render the sticker — please try again');
+    } finally { startLive(); }
+  }
+
+  async function exportGIF(){
+    stopLive();
+    dvSpinner.show('Rendering animated sticker…');
+    try{
+      const isTransparent = state.bgType === 'transparent';
+      const frameCount = 30;
+      const blob = await dvRecorder.captureGIF(canvas, (p) => drawFrame(p, { chroma: isTransparent }), {
+        frameCount, delay: 45, quality: 8,
+        transparentHex: isTransparent ? CHROMA.replace('#','0x') : null,
+        onProgress: (pct) => dvSpinner.update(`Rendering animated sticker… ${pct}%`)
+      });
+      const name = `DV-Graphics_Sticker_${dvUtil.timestampName()}.gif`;
+      await dvSaveExport({ blob, kind: 'sticker', format: 'gif', name, recipe: { ...state } });
+      dvSpinner.hide();
+      dvShareSheet.open({ blob, filename: name, mime: 'image/gif', title: 'My DV-Graphics sticker' });
+    } catch (err){
+      dvSpinner.hide();
+      dvToast.show('Could not render the animation — please try again');
+    } finally { startLive(); }
+  }
+
+  async function exportVideo(){
+    dvSpinner.show('Recording video…');
+    try{
+      const loopDur = 1800;
+      const blob = await dvRecorder.captureWebM(canvas, (elapsedMs) => {
+        const t = (elapsedMs % loopDur) / loopDur;
+        drawFrame(t, { chroma: false });
+      }, { durationMs: loopDur * 2, fps: 30 });
+      const name = `DV-Graphics_Sticker_${dvUtil.timestampName()}.webm`;
+      await dvSaveExport({ blob, kind: 'sticker', format: 'video', name, recipe: { ...state } });
+      dvSpinner.hide();
+      dvShareSheet.open({ blob, filename: name, mime: blob.type, title: 'My DV-Graphics sticker' });
+    } catch (err){
+      dvSpinner.hide();
+      dvToast.show('Could not record the video — please try again');
+    } finally { startLive(); }
+  }
+
+  dvOn('dv:edit-recipe', (e) => {
+    const rec = e.detail;
+    if (rec.kind !== 'sticker') return;
+    Object.assign(state, rec.recipe);
+    dvEmit('dv:navigate', { view: 'sticker' });
+  });
+
+  return { render, stopLive, startLive };
+})();
+
+
+/* ---------- 14. Saved files widget ---------- */
+const dvSavedWidget = (() => {
+  const container = document.getElementById('dv-view-saved');
+  const viewer = document.getElementById('dv-fileviewer');
+  const renameModal = document.getElementById('dv-rename-modal');
+  const deleteModal = document.getElementById('dv-delete-modal');
+
+  function render(){
+    container.innerHTML = `
+      <div class="dv-section-title">Saved</div>
+      <div id="dv-saved-grid"></div>`;
+    load();
+  }
+
+  async function load(){
+    const grid = container.querySelector('#dv-saved-grid');
+    if (!grid) return;
+    const items = await dvDB.getAll();
+    if (!items.length){
+      grid.innerHTML = `<div class="dv-empty">${dvIcon('grid')}<div>No saved creations yet.<br>Export a ticker or sticker to see it here.</div></div>`;
+      return;
+    }
+    grid.className = 'dv-saved-grid';
+    grid.innerHTML = items.map((it) => `
+      <div class="dv-saved-card" data-id="${it.id}">
+        ${it.thumb ? `<img class="dv-saved-thumb" src="${it.thumb}" alt="">` : `<div class="dv-saved-thumb" style="display:flex;align-items:center;justify-content:center;">${dvIcon('film')}</div>`}
+        <button class="dv-saved-dots" data-id="${it.id}" aria-label="More options">${dvIcon('dots')}</button>
+        <div class="dv-saved-meta">
+          <div class="dv-saved-name">${dvUtil.escapeHtml(it.name)}</div>
+          <span class="dv-saved-tag">${it.kind.toUpperCase()} · ${it.format.toUpperCase()}</span>
+        </div>
+      </div>`).join('');
+    grid.querySelectorAll('.dv-saved-dots').forEach((btn) => {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); openMenu(btn, btn.getAttribute('data-id')); });
+    });
+    grid.querySelectorAll('.dv-saved-card').forEach((card) => {
+      card.addEventListener('click', () => openPreview(card.getAttribute('data-id')));
+    });
+  }
+
+  function openMenu(anchorEl, id){
+    dvDropdown.open(anchorEl, [
+      { icon: 'pencil', label: 'Rename', action: () => openRenameModal(id) },
+      { icon: 'edit', label: 'Edit', action: () => editFile(id) },
+      { icon: 'trash', label: 'Delete', danger: true, action: () => openDeleteModal(id) },
+      { icon: 'whatsapp', label: 'Share to WhatsApp', action: () => shareToPlatform('whatsapp', id) },
+      { icon: 'facebook', label: 'Share to Facebook', action: () => shareToPlatform('facebook', id) },
+      { icon: 'mail', label: 'Share to Email', action: () => shareToPlatform('email', id) },
+      { icon: 'share', label: 'Share…', action: () => shareGeneric(id) },
+      { icon: 'close', label: 'Exit', action: () => {} }
+    ]);
+  }
+
+  async function shareToPlatform(target, id){
+    const rec = await dvDB.get(id);
+    if (!rec) return;
+    await dvShareTo(target, rec.blob, rec.name, rec.mime, rec.name);
+  }
+
+  async function shareGeneric(id){
+    const rec = await dvDB.get(id);
+    if (!rec) return;
+    dvShareSheet.open({ blob: rec.blob, filename: rec.name, mime: rec.mime, title: rec.name });
+  }
+
+  async function editFile(id){
+    const rec = await dvDB.get(id);
+    if (!rec || !rec.recipe){
+      dvToast.show('This file can\u2019t be edited — try recreating it in the Studio');
+      return;
+    }
+    dvEmit('dv:edit-recipe', rec);
+  }
+
+  async function openRenameModal(id){
+    const rec = await dvDB.get(id);
+    if (!rec) return;
+    renameModal.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">Rename</div>
+        <button class="dv-iconbtn" id="dv-rn-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body">
+        <div class="dv-field">
+          <label class="dv-label">File name</label>
+          <input type="text" class="dv-input" id="dv-rn-input" value="${dvUtil.escapeHtml(rec.name)}">
+        </div>
+        <div class="dv-btn-row">
+          <button class="dv-btn dv-btn-secondary" id="dv-rn-cancel">Cancel</button>
+          <button class="dv-btn dv-btn-primary" id="dv-rn-save">Save</button>
+        </div>
+      </div>`;
+    renameModal.classList.add('dv-open');
+    const close = () => renameModal.classList.remove('dv-open');
+    renameModal.querySelector('#dv-rn-close').addEventListener('click', close);
+    renameModal.querySelector('#dv-rn-cancel').addEventListener('click', close);
+    renameModal.querySelector('#dv-rn-save').addEventListener('click', async () => {
+      const next = renameModal.querySelector('#dv-rn-input').value.trim();
+      if (next && next !== rec.name){
+        rec.name = next;
+        await dvDB.put(rec);
+        dvEmit('dv:library-changed', {});
+        dvToast.show('Renamed');
+      }
+      close();
+    });
+  }
+
+  async function openDeleteModal(id){
+    deleteModal.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">Delete</div>
+        <button class="dv-iconbtn" id="dv-del-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body" style="text-align:center;">
+        <div style="color:var(--dv-danger);margin:20px 0;">${dvIcon('trash')}</div>
+        <div class="dv-section-title">Delete this file?</div>
+        <div class="dv-muted" style="margin-bottom:24px;">This cannot be undone.</div>
+        <div class="dv-btn-row">
+          <button class="dv-btn dv-btn-secondary" id="dv-del-cancel">Cancel</button>
+          <button class="dv-btn dv-btn-danger" id="dv-del-confirm">Delete</button>
+        </div>
+      </div>`;
+    deleteModal.classList.add('dv-open');
+    const close = () => deleteModal.classList.remove('dv-open');
+    deleteModal.querySelector('#dv-del-close').addEventListener('click', close);
+    deleteModal.querySelector('#dv-del-cancel').addEventListener('click', close);
+    deleteModal.querySelector('#dv-del-confirm').addEventListener('click', async () => {
+      await dvDB.remove(id);
+      close();
+      viewer.classList.remove('dv-open');
+      dvEmit('dv:library-changed', {});
+      dvToast.show('Deleted');
+    });
+  }
+
+  async function openPreview(id){
+    const rec = await dvDB.get(id);
+    if (!rec) return;
+    const url = URL.createObjectURL(rec.blob);
+    const isVideo = rec.mime.startsWith('video/');
+    viewer.innerHTML = `
+      <div class="dv-modal-header">
+        <button class="dv-iconbtn" id="dv-fv-close">${dvIcon('back')}</button>
+        <div class="dv-modal-title" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;">${dvUtil.escapeHtml(rec.name)}</div>
+        <button class="dv-iconbtn" id="dv-fv-dots" aria-label="More options">${dvIcon('dots')}</button>
+      </div>
+      <div class="dv-modal-body">
+        <div class="dv-share-preview">${isVideo ? `<video src="${url}" controls playsinline loop></video>` : `<img src="${url}" alt="">`}</div>
+        <div class="dv-muted" style="text-align:center;">${dvUtil.formatBytes(rec.size)} · ${new Date(rec.createdAt).toLocaleString()}</div>
+      </div>`;
+    viewer.classList.add('dv-open');
+    viewer.querySelector('#dv-fv-close').addEventListener('click', () => viewer.classList.remove('dv-open'));
+    viewer.querySelector('#dv-fv-dots').addEventListener('click', (e) => openMenu(e.currentTarget, id));
+  }
+
+  dvOn('dv:library-changed', load);
+  return { render };
+})();
+
+/* ---------- 14b. Notepad — independent IndexedDB, fully separate from dvDB ---------- */
+const dvNotesDB = (() => {
+  const DB_NAME = 'dv-notes-db';
+  const STORE = 'notes';
+  let dbPromise = null;
+  function open(){
+    if (dbPromise) return dbPromise;
+    dbPromise = new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE)){
+          const store = db.createObjectStore(STORE, { keyPath: 'id' });
+          store.createIndex('updatedAt', 'updatedAt');
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    return dbPromise;
+  }
+  async function put(record){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(record);
+      tx.oncomplete = () => resolve(record);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function getAll(){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).getAll();
+      req.onsuccess = () => resolve((req.result || []).sort((a,b) => b.updatedAt - a.updatedAt));
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function get(id){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readonly');
+      const req = tx.objectStore(STORE).get(id);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function remove(id){
+    const db = await open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(id);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  return { put, getAll, get, remove };
+})();
+
+async function dvShareTextTo(target, text, title){
+  if (navigator.share){
+    try{ await navigator.share({ title: title || dvConfig.appName, text }); return; }
+    catch (err){ if (err && err.name === 'AbortError') return; }
+  }
+  const encodedText = encodeURIComponent(text || '');
+  const links = {
+    whatsapp: `https://wa.me/?text=${encodedText}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(dvConfig.website)}&quote=${encodedText}`,
+    email: `mailto:?subject=${encodeURIComponent(title || 'Note')}&body=${encodedText}`
+  };
+  if (links[target]) window.open(links[target], '_blank');
+  else dvToast.show('Sharing isn\u2019t supported here');
+}
+
+const dvConfirm = (() => {
+  const root = document.getElementById('dv-confirm-modal');
+  function open({ title, message, confirmLabel, danger, onConfirm }){
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">${dvUtil.escapeHtml(title)}</div>
+        <button class="dv-iconbtn" id="dv-cf-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body" style="text-align:center;">
+        <div class="dv-muted" style="margin:20px 0;">${dvUtil.escapeHtml(message)}</div>
+        <div class="dv-btn-row">
+          <button class="dv-btn dv-btn-secondary" id="dv-cf-cancel">Cancel</button>
+          <button class="dv-btn ${danger ? 'dv-btn-danger' : 'dv-btn-primary'}" id="dv-cf-confirm">${dvUtil.escapeHtml(confirmLabel)}</button>
+        </div>
+      </div>`;
+    root.classList.add('dv-open');
+    const close = () => root.classList.remove('dv-open');
+    root.querySelector('#dv-cf-close').addEventListener('click', close);
+    root.querySelector('#dv-cf-cancel').addEventListener('click', close);
+    root.querySelector('#dv-cf-confirm').addEventListener('click', () => { close(); onConfirm(); });
+  }
+  return { open };
+})();
+
+const dvSaveNoteModal = (() => {
+  const root = document.getElementById('dv-savenote-modal');
+  function open({ title, onSave }){
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">Save note</div>
+        <button class="dv-iconbtn" id="dv-sv-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body">
+        <div class="dv-field">
+          <label class="dv-label">Note title</label>
+          <input type="text" class="dv-input" id="dv-sv-title" value="${dvUtil.escapeHtml(title || '')}" placeholder="Untitled note">
+        </div>
+        <div class="dv-btn-row">
+          <button class="dv-btn dv-btn-secondary" id="dv-sv-cancel">Cancel</button>
+          <button class="dv-btn dv-btn-primary" id="dv-sv-save">Save</button>
+        </div>
+      </div>`;
+    root.classList.add('dv-open');
+    const close = () => root.classList.remove('dv-open');
+    root.querySelector('#dv-sv-close').addEventListener('click', close);
+    root.querySelector('#dv-sv-cancel').addEventListener('click', close);
+    root.querySelector('#dv-sv-save').addEventListener('click', () => {
+      const val = root.querySelector('#dv-sv-title').value.trim();
+      close();
+      onSave(val);
+    });
+  }
+  return { open };
+})();
+
+/* ---------- 14c. Notepad workspace (the editor) ---------- */
+const dvNotesEditor = (() => {
+  const root = document.getElementById('dv-notes-editor');
+  let state = { id: null, title: '', content: '', createdAt: null };
+  let fontSize = 24;
+  let history = [], historyIndex = -1, historyTimer = null;
+  let statsMenuOpen = false;
+  let textarea = null;
+
+  function render(){
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <button class="dv-iconbtn" id="dv-ed-stats">${dvIcon('more')}</button>
+        <div class="dv-modal-title" style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px;">${state.title ? dvUtil.escapeHtml(state.title) : 'Untitled note'}</div>
+        <button class="dv-iconbtn" id="dv-ed-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-toolbar">
+        <button id="dv-ed-new" aria-label="New">${dvIcon('plus')}<span>New</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-undo" aria-label="Undo">${dvIcon('undo')}<span>Undo</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-redo" aria-label="Redo">${dvIcon('redo')}<span>Redo</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-paste" aria-label="Paste">${dvIcon('paste')}<span>Paste</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-copy" aria-label="Copy">${dvIcon('copy')}<span>Copy</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-delete" aria-label="Delete">${dvIcon('trash')}<span>Delete</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-save" aria-label="Save">${dvIcon('save')}<span>Save</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-select" aria-label="Select">${dvIcon('select')}<span>Select</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-zoomout" aria-label="Zoom out">${dvIcon('zoomout')}<span>Zoom out</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-zoomin" aria-label="Zoom in">${dvIcon('zoomin')}<span>Zoom in</span></button>
+        <span class="dv-toolbar-div"></span>
+        <button id="dv-ed-theme" aria-label="Dark mode">${dvIcon(dvTheme.get()==='dark' ? 'sun' : 'moon')}<span>Dark mode</span></button>
+      </div>
+      <textarea class="dv-note-textarea" id="dv-ed-textarea" style="font-size:${fontSize}px;" placeholder="Start typing…">${dvUtil.escapeHtml(state.content)}</textarea>`;
+    textarea = root.querySelector('#dv-ed-textarea');
+    bind();
+  }
+
+  function bind(){
+    root.querySelector('#dv-ed-close').addEventListener('click', close);
+    root.querySelector('#dv-ed-stats').addEventListener('click', (e) => toggleStats(e.currentTarget));
+    root.querySelector('#dv-ed-new').addEventListener('click', confirmNew);
+    root.querySelector('#dv-ed-undo').addEventListener('click', undo);
+    root.querySelector('#dv-ed-redo').addEventListener('click', redo);
+    root.querySelector('#dv-ed-paste').addEventListener('click', pasteText);
+    root.querySelector('#dv-ed-copy').addEventListener('click', copyText);
+    root.querySelector('#dv-ed-delete').addEventListener('click', confirmDelete);
+    root.querySelector('#dv-ed-save').addEventListener('click', openSaveModal);
+    root.querySelector('#dv-ed-select').addEventListener('click', () => { textarea.focus(); textarea.select(); });
+    root.querySelector('#dv-ed-zoomout').addEventListener('click', () => zoom(-2));
+    root.querySelector('#dv-ed-zoomin').addEventListener('click', () => zoom(2));
+    root.querySelector('#dv-ed-theme').addEventListener('click', (e) => {
+      dvTheme.toggle();
+      e.currentTarget.innerHTML = dvIcon(dvTheme.get()==='dark' ? 'sun' : 'moon') + '<span>Dark mode</span>';
+    });
+    textarea.addEventListener('input', onInput);
+  }
+
+  function onInput(){
+    state.content = textarea.value;
+    clearTimeout(historyTimer);
+    historyTimer = setTimeout(() => pushHistory(textarea.value), 400);
+  }
+
+  function pushHistory(value){
+    if (history[historyIndex] === value) return;
+    history = history.slice(0, historyIndex + 1);
+    history.push(value);
+    if (history.length > 100) history.shift();
+    historyIndex = history.length - 1;
+  }
+
+  function undo(){
+    if (historyIndex <= 0){ dvToast.show('Nothing to undo'); return; }
+    historyIndex--;
+    textarea.value = history[historyIndex];
+    state.content = textarea.value;
+  }
+  function redo(){
+    if (historyIndex >= history.length - 1){ dvToast.show('Nothing to redo'); return; }
+    historyIndex++;
+    textarea.value = history[historyIndex];
+    state.content = textarea.value;
+  }
+
+  function zoom(delta){
+    fontSize = dvUtil.clamp(fontSize + delta, 24, 30);
+    textarea.style.fontSize = fontSize + 'px';
+  }
+
+  async function copyText(){
+    try{
+      await navigator.clipboard.writeText(textarea.value);
+      dvToast.show('Copied to clipboard');
+    } catch (err){
+      try{
+        textarea.focus(); textarea.select();
+        document.execCommand('copy');
+        dvToast.show('Copied to clipboard');
+      } catch (err2){
+        dvToast.show('Couldn\u2019t copy — select the text manually');
+      }
+    }
+  }
+
+  async function pasteText(){
+    try{
+      const text = await navigator.clipboard.readText();
+      const start = textarea.selectionStart, end = textarea.selectionEnd;
+      const value = textarea.value;
+      textarea.value = value.slice(0, start) + text + value.slice(end);
+      textarea.selectionStart = textarea.selectionEnd = start + text.length;
+      state.content = textarea.value;
+      pushHistory(textarea.value);
+      dvToast.show('Pasted');
+    } catch (err){
+      dvToast.show('Paste isn\u2019t available here — use your keyboard\u2019s paste');
+    }
+  }
+
+  function toggleStats(anchor){
+    if (statsMenuOpen){ dvDropdown.close(); statsMenuOpen = false; return; }
+    const value = textarea ? textarea.value : '';
+    const words = (value.trim().match(/\S+/g) || []).length;
+    const chars = value.length;
+    const sentences = value.trim() ? (value.match(/[^.!?]+[.!?]+|\S+$/g) || []).length : 0;
+    dvDropdown.open(anchor, [
+      { icon: 'check', label: `Words: ${words}`, action: () => {} },
+      { icon: 'check', label: `Characters: ${chars}`, action: () => {} },
+      { icon: 'check', label: `Sentences: ${sentences}`, action: () => {} }
+    ]);
+    statsMenuOpen = true;
+  }
+
+  function confirmNew(){
+    dvConfirm.open({
+      title: 'Start a new note?',
+      message: 'Unsaved changes in this note will be lost.',
+      confirmLabel: 'New note',
+      danger: false,
+      onConfirm: () => {
+        state = { id: null, title: '', content: '', createdAt: null };
+        fontSize = 24;
+        render();
+        history = ['']; historyIndex = 0;
+      }
+    });
+  }
+
+  function confirmDelete(){
+    if (!state.id){ dvToast.show('Nothing saved yet to delete'); return; }
+    dvConfirm.open({
+      title: 'Delete this note?',
+      message: 'This cannot be undone.',
+      confirmLabel: 'Delete',
+      danger: true,
+      onConfirm: async () => {
+        await dvNotesDB.remove(state.id);
+        dvToast.show('Deleted');
+        close();
+        dvEmit('dv:notes-changed', {});
+      }
+    });
+  }
+
+  function openSaveModal(){
+    dvSaveNoteModal.open({
+      title: state.title,
+      onSave: async (title) => {
+        const now = Date.now();
+        const record = {
+          id: state.id || dvUtil.uid(),
+          title: title || 'Untitled note',
+          content: textarea.value,
+          createdAt: state.createdAt || now,
+          updatedAt: now
+        };
+        await dvNotesDB.put(record);
+        state.id = record.id; state.title = record.title; state.createdAt = record.createdAt;
+        const titleEl = root.querySelector('.dv-modal-title');
+        if (titleEl) titleEl.textContent = state.title;
+        dvToast.show('Saved');
+        dvEmit('dv:notes-changed', {});
+      }
+    });
+  }
+
+  function openNew(){
+    state = { id: null, title: '', content: '', createdAt: null };
+    fontSize = 24;
+    render();
+    history = ['']; historyIndex = 0;
+    root.classList.add('dv-open');
+  }
+
+  function openExisting(rec){
+    state = { id: rec.id, title: rec.title, content: rec.content, createdAt: rec.createdAt };
+    fontSize = 24;
+    render();
+    history = [rec.content]; historyIndex = 0;
+    root.classList.add('dv-open');
+  }
+
+  function close(){ root.classList.remove('dv-open'); }
+
+  return { openNew, openExisting };
+})();
+
+/* ---------- 14d. Notepad landing modal — storage/search/grid-list for saved notes ---------- */
+const dvNotesLanding = (() => {
+  const root = document.getElementById('dv-notes-landing');
+  let viewMode = 'grid';
+  let query = '';
+
+  function render(){
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">Notes</div>
+        <button class="dv-iconbtn" id="dv-notes-close">${dvIcon('close')}</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;padding:12px 16px 0;">
+        <input class="dv-input" id="dv-notes-search" placeholder="Search notes" value="${dvUtil.escapeHtml(query)}" style="flex:1;">
+        <button class="dv-iconbtn ${viewMode==='grid'?'dv-active-icon':''}" id="dv-notes-grid-btn" aria-label="Grid view">${dvIcon('grid')}</button>
+        <button class="dv-iconbtn ${viewMode==='list'?'dv-active-icon':''}" id="dv-notes-list-btn" aria-label="List view">${dvIcon('list')}</button>
+      </div>
+      <div class="dv-modal-body" style="position:relative;">
+        <div id="dv-notes-list"></div>
+      </div>
+      <button class="dv-fab" id="dv-notes-fab" aria-label="New note">${dvIcon('plus')}</button>`;
+
+    root.querySelector('#dv-notes-close').addEventListener('click', close);
+    root.querySelector('#dv-notes-search').addEventListener('input', (e) => { query = e.target.value; load(); });
+    root.querySelector('#dv-notes-grid-btn').addEventListener('click', () => { viewMode = 'grid'; render(); });
+    root.querySelector('#dv-notes-list-btn').addEventListener('click', () => { viewMode = 'list'; render(); });
+    root.querySelector('#dv-notes-fab').addEventListener('click', () => dvNotesEditor.openNew());
+    load();
+  }
+
+  async function load(){
+    const wrap = root.querySelector('#dv-notes-list');
+    if (!wrap) return;
+    let items = await dvNotesDB.getAll();
+    if (query.trim()){
+      const q = query.trim().toLowerCase();
+      items = items.filter((n) => (n.title||'').toLowerCase().includes(q) || (n.content||'').toLowerCase().includes(q));
+    }
+    if (!items.length){
+      wrap.innerHTML = `<div class="dv-empty">${dvIcon('grid')}<div>No notes yet.<br>Tap the + button to write one.</div></div>`;
+      return;
+    }
+    if (viewMode === 'grid'){
+      wrap.className = 'dv-saved-grid';
+      wrap.innerHTML = items.map((n) => `
+        <div class="dv-saved-card" data-id="${n.id}">
+          <div style="padding:14px;min-height:110px;">
+            <div class="dv-saved-name" style="font-weight:700;margin-bottom:6px;">${dvUtil.escapeHtml(n.title || 'Untitled note')}</div>
+            <div class="dv-muted" style="overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;">${dvUtil.escapeHtml((n.content||'').slice(0,140))}</div>
+          </div>
+          <button class="dv-saved-dots" data-id="${n.id}" aria-label="More options">${dvIcon('dots')}</button>
+        </div>`).join('');
+    } else {
+      wrap.className = '';
+      wrap.innerHTML = items.map((n) => `
+        <div class="dv-card" data-id="${n.id}" style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <div style="flex:1;overflow:hidden;">
+            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dvUtil.escapeHtml(n.title || 'Untitled note')}</div>
+            <div class="dv-muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${dvUtil.escapeHtml((n.content||'').slice(0,80))}</div>
+          </div>
+          <button class="dv-saved-dots" data-id="${n.id}" style="position:static;background:transparent;color:var(--dv-text-muted);" aria-label="More options">${dvIcon('dots')}</button>
+        </div>`).join('');
+    }
+    wrap.querySelectorAll('.dv-saved-dots').forEach((btn) => {
+      btn.addEventListener('click', (e) => { e.stopPropagation(); openMenu(btn, btn.getAttribute('data-id')); });
+    });
+    wrap.querySelectorAll('[data-id]').forEach((card) => {
+      card.addEventListener('click', () => editNote(card.getAttribute('data-id')));
+    });
+  }
+
+  async function editNote(id){
+    const rec = await dvNotesDB.get(id);
+    if (!rec) return;
+    dvNotesEditor.openExisting(rec);
+  }
+
+  function openMenu(anchorEl, id){
+    dvDropdown.open(anchorEl, [
+      { icon: 'pencil', label: 'Rename', action: () => renameNote(id) },
+      { icon: 'edit', label: 'Edit', action: () => editNote(id) },
+      { icon: 'trash', label: 'Delete', danger: true, action: () => deleteNote(id) },
+      { icon: 'whatsapp', label: 'Share to WhatsApp', action: () => shareNote('whatsapp', id) },
+      { icon: 'facebook', label: 'Share to Facebook', action: () => shareNote('facebook', id) },
+      { icon: 'mail', label: 'Share to Email', action: () => shareNote('email', id) },
+      { icon: 'share', label: 'Share…', action: () => shareNoteGeneric(id) },
+      { icon: 'close', label: 'Exit', action: () => {} }
+    ]);
+  }
+
+  async function renameNote(id){
+    const rec = await dvNotesDB.get(id);
+    if (!rec) return;
+    dvSaveNoteModal.open({
+      title: rec.title,
+      onSave: async (title) => {
+        rec.title = title || 'Untitled note';
+        rec.updatedAt = Date.now();
+        await dvNotesDB.put(rec);
+        dvToast.show('Renamed');
+        load();
+      }
+    });
+  }
+
+  function deleteNote(id){
+    dvConfirm.open({
+      title: 'Delete this note?',
+      message: 'This cannot be undone.',
+      confirmLabel: 'Delete',
+      danger: true,
+      onConfirm: async () => {
+        await dvNotesDB.remove(id);
+        dvToast.show('Deleted');
+        load();
+      }
+    });
+  }
+
+  async function shareNote(target, id){
+    const rec = await dvNotesDB.get(id);
+    if (!rec) return;
+    await dvShareTextTo(target, rec.content, rec.title);
+  }
+
+  async function shareNoteGeneric(id){
+    const rec = await dvNotesDB.get(id);
+    if (!rec) return;
+    if (navigator.share){
+      try{ await navigator.share({ title: rec.title, text: rec.content }); return; } catch (err){}
+    }
+    dvToast.show('Sharing isn\u2019t supported here');
+  }
+
+  const HOWTO_NOTE_ID = 'dv-default-howto';
+  const HOWTO_NOTE_TITLE = 'How to use this Notepad';
+  const HOWTO_NOTE_CONTENT = `Welcome to your Notepad. This short guide describes every icon in the horizontal toolbar above your notes so you can recognize and use each tool with confidence.
+
+1. The toolbar above scrolls from side to side. Swipe left or right with your finger to reveal every icon if your screen cannot show them all at once.
+
+2. New, shown as a plus sign. Tap this icon to start a fresh note. You will be asked to confirm first so nothing you have written is lost by accident.
+
+3. Undo, shown as a curved arrow pointing back to the left. Tap this icon to reverse your last change and return your text to how it looked a moment ago.
+
+4. Redo, shown as a curved arrow pointing forward to the right. Tap this icon to bring back a change you just undid.
+
+5. Paste, shown as a small clipboard. Tap this icon to insert whatever text you last copied, either inside this app or from another app on your phone.
+
+6. Copy, shown as two overlapping squares. Tap this icon to copy all the text in your note so you can paste it somewhere else.
+
+7. Delete, shown as a trash can. Tap this icon to clear your note. A confirmation window will appear first, and you can always tap Undo afterward if you change your mind.
+
+8. Save, shown as a floppy disk. Tap this icon to store your note. A small window will appear asking for a title before saving.
+
+9. Select, shown as four corner marks. Tap this icon to highlight every word in your note at once, ready for copying or replacing.
+
+10. Zoom out, shown as a magnifying glass with a minus sign inside it. Tap this icon to make your text smaller if you want to fit more words on the screen.
+
+11. Zoom in, shown as a magnifying glass with a plus sign inside it. Tap this icon to make your text larger if you find it easier to read.
+
+12. Dark mode, shown as a moon or a sun. Tap this icon to switch the whole app between a light background and a dark background, whichever is gentler on your eyes.
+
+We pray that this Notepad becomes a true blessing to your work and ministry. May every word you write here carry purpose, clarity and peace.
+
+With love and prayers,
+Rev. Don Victor, PhD.
+`;
+
+  async function ensureHowToNote(){
+    const existing = await dvNotesDB.get(HOWTO_NOTE_ID);
+    if (!existing){
+      await dvNotesDB.put({ id: HOWTO_NOTE_ID, title: HOWTO_NOTE_TITLE, content: HOWTO_NOTE_CONTENT, createdAt: 1, updatedAt: Date.now() });
+    }
+  }
+
+  function open(){ ensureHowToNote().then(render); root.classList.add('dv-open'); }
+  function close(){ root.classList.remove('dv-open'); }
+
+  dvOn('dv:notes-changed', load);
+  return { open, close };
+})();
+
+const dvCountdownStudio = (() => {
+  const container = document.getElementById('dv-view-timer');
+  const SIZE = 1080;
+  const CHROMA = '#FF00FF';
+  const state = {
+    text: localStorage.getItem('dv-timer-text') || 'Service Starting In:',
+    timesUpText: localStorage.getItem('dv-timer-timesup') || 'We Are Live',
+    inDays: localStorage.getItem('dv-timer-indays') || '0',
+    inHours: localStorage.getItem('dv-timer-inhours') || '0',
+    inMins: localStorage.getItem('dv-timer-inmins') || '5',
+    inSecs: localStorage.getItem('dv-timer-insecs') || '0',
+    shape: 'rounded',
+    bgType: 'gradient',
+    bgColor1: '#1877F2',
+    bgColor2: '#0F5DC4',
+    textColor: '#FFFFFF',
+    borderEnabled: true,
+    borderColor: '#FFFFFF',
+    fontSize: 46,
+    isRunning: false,
+    targetTs: 0,
+    watermarkPos: 2
+  };
+  let canvas, ctx, rafId = null;
+
+  function render(){
+    container.innerHTML = `
+      <div class="dv-section-title">Countdown Studio</div>
+      <div class="dv-preview-wrap"><canvas id="dv-timer-canvas"></canvas></div>
+
+      <div class="dv-field">
+        <label class="dv-label">Message (Max 600 chars)</label>
+        <textarea class="dv-textarea" id="dv-c-text" maxlength="1000" style="min-height:60px;">${dvUtil.escapeHtml(state.text)}</textarea>
+      </div>
+      
+      <div class="dv-field">
+        <label class="dv-label">Time's Up Message</label>
+        <input type="text" class="dv-input" id="dv-c-timesup" value="${dvUtil.escapeHtml(state.timesUpText)}">
+      </div>
+
+      <div class="dv-field dv-card" style="padding:12px; border: 1px solid var(--dv-border);">
+        <label class="dv-label" style="margin-bottom:12px;">Countdown Duration</label>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="number" class="dv-input" id="dv-c-indays" value="${state.inDays}" placeholder="Days" min="0" style="flex:1;">
+          <input type="number" class="dv-input" id="dv-c-inhours" value="${state.inHours}" placeholder="Hrs" min="0" style="flex:1;">
+          <input type="number" class="dv-input" id="dv-c-inmins" value="${state.inMins}" placeholder="Mins" min="0" style="flex:1;">
+          <input type="number" class="dv-input" id="dv-c-insecs" value="${state.inSecs}" placeholder="Secs" min="0" style="flex:1;">
+        </div>
+        <button class="dv-btn dv-btn-primary" id="dv-c-start" style="width:100%;">Start Countdown</button>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Full-Canvas Shape / Banner</label>
+        <select class="dv-select" id="dv-c-shape">
+          <option value="rounded" ${state.shape==='rounded'?'selected':''}>Rounded</option>
+          <option value="circle" ${state.shape==='circle'?'selected':''}>Circle</option>
+          <option value="bubble" ${state.shape==='bubble'?'selected':''}>Speech Bubble</option>
+          <option disabled>──────────</option>
+          <option value="thought" ${state.shape==='thought'?'selected':''}>Thought Cloud</option>
+          <option value="burst" ${state.shape==='burst'?'selected':''}>Shout / Burst</option>
+          <option value="shield" ${state.shape==='shield'?'selected':''}>Shield</option>
+          <option value="star" ${state.shape==='star'?'selected':''}>Star</option>
+          <option value="heart" ${state.shape==='heart'?'selected':''}>Heart</option>
+          <option value="hexagon" ${state.shape==='hexagon'?'selected':''}>Hexagon</option>
+          <option disabled>──────────</option>
+          <option value="speech_classic" ${state.shape==='speech_classic'?'selected':''}>Classic Speech</option>
+          <option value="speech_oval" ${state.shape==='speech_oval'?'selected':''}>Oval Speech</option>
+          <option value="speech_sharp" ${state.shape==='speech_sharp'?'selected':''}>Sharp Quote</option>
+          <option value="speech_burst" ${state.shape==='speech_burst'?'selected':''}>Comic Burst</option>
+          <option value="speech_cloud" ${state.shape==='speech_cloud'?'selected':''}>Thought Cloud</option>
+          <option value="speech_zigzag" ${state.shape==='speech_zigzag'?'selected':''}>Shout Zigzag</option>
+          <option value="speech_ribbon" ${state.shape==='speech_ribbon'?'selected':''}>Ribbon Banner</option>
+          <option value="speech_puzzle" ${state.shape==='speech_puzzle'?'selected':''}>Double Bubble</option>
+          <option value="speech_scallop" ${state.shape==='speech_scallop'?'selected':''}>Scalloped Cloud</option>
+          <option value="speech_arrow" ${state.shape==='speech_arrow'?'selected':''}>Tooltip Arrow</option>
+          <option value="speech_widebox" ${state.shape==='speech_widebox'?'selected':''}>Wide Box (edge-to-edge)</option>
+          <option value="speech_fulloval" ${state.shape==='speech_fulloval'?'selected':''}>Full Oval (edge-to-edge)</option>
+          <option value="speech_edgecloud" ${state.shape==='speech_edgecloud'?'selected':''}>Big Cloud (edge-to-edge)</option>
+          <option value="speech_fullribbon" ${state.shape==='speech_fullribbon'?'selected':''}>Full Ribbon (edge-to-edge)</option>
+          <option value="speech_giantburst" ${state.shape==='speech_giantburst'?'selected':''}>Giant Burst (edge-to-edge)</option>
+        </select>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Background</label>
+        <div class="dv-segmented" id="dv-c-bgtype">
+          <button data-k="solid" class="${state.bgType==='solid'?'dv-active':''}">Solid</button>
+          <button data-k="gradient" class="${state.bgType==='gradient'?'dv-active':''}">Gradient</button>
+          <button data-k="transparent" class="${state.bgType==='transparent'?'dv-active':''}">Transparent</button>
+        </div>
+      </div>
+
+      <div class="dv-field" id="dv-c-bgcolors" style="${state.bgType==='transparent'?'display:none;':''}">
+        <label class="dv-label">Background colour${state.bgType==='gradient' ? 's' : ''}</label>
+        <div style="display:flex;gap:12px;">
+          <input type="text" class="dv-input" id="dv-c-bg1" value="${state.bgColor1}">
+          ${state.bgType==='gradient' ? `<input type="text" class="dv-input" id="dv-c-bg2" value="${state.bgColor2}">` : ''}
+        </div>
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Text colour</label>
+        <input type="text" class="dv-input" id="dv-c-textcolor" value="${state.textColor}">
+      </div>
+
+      <div class="dv-field">
+        <label class="dv-label">Watermark position (1=Left, 2=Center, 3=Right)</label>
+        <input type="number" class="dv-input" id="dv-c-wmpos" min="1" max="3" value="${state.watermarkPos}">
+      </div>
+
+      <div class="dv-btn-row" style="margin-top:16px;">
+        <button class="dv-btn dv-btn-secondary" id="dv-c-save" style="flex:0 0 auto;padding:0 14px;" title="Save Project">${dvIcon('save')}</button>
+        <button class="dv-btn dv-btn-secondary" id="dv-c-export-png">PNG</button>
+        <button class="dv-btn dv-btn-secondary" id="dv-c-export-gif">GIF</button>
+        <button class="dv-btn dv-btn-primary" id="dv-c-export-video">Video</button>
+      </div>`;
+    bindControls();
+    setupCanvas();
+    drawStatic();
+  }
+
+  function bindControls(){
+    container.querySelector('#dv-c-text').addEventListener('input', (e) => {
+      state.text = e.target.value; localStorage.setItem('dv-timer-text', state.text); if(!state.isRunning) drawStatic();
+    });
+    container.querySelector('#dv-c-timesup').addEventListener('input', (e) => {
+      state.timesUpText = e.target.value; localStorage.setItem('dv-timer-timesup', state.timesUpText);
+    });
+    const updateDur = (key, id) => {
+      container.querySelector(id).addEventListener('input', (e) => {
+        state[key] = e.target.value; localStorage.setItem(`dv-timer-${key}`, state[key]);
+      });
+    };
+    updateDur('inDays', '#dv-c-indays');
+    updateDur('inHours', '#dv-c-inhours');
+    updateDur('inMins', '#dv-c-inmins');
+    updateDur('inSecs', '#dv-c-insecs');
+
+    updateStartButton();
+    container.querySelector('#dv-c-start').addEventListener('click', () => {
+      if (state.isRunning){
+        state.isRunning = false;
+        stopLive();
+        drawStatic();
+        updateStartButton();
+        dvToast.show('Countdown stopped');
+        return;
+      }
+      const d = parseInt(state.inDays) || 0;
+      const h = parseInt(state.inHours) || 0;
+      const m = parseInt(state.inMins) || 0;
+      const s = parseInt(state.inSecs) || 0;
+      const totalMs = (d * 86400 + h * 3600 + m * 60 + s) * 1000;
+      if (totalMs <= 0) { dvToast.show('Please enter a duration greater than zero'); return; }
+      state.targetTs = Date.now() + totalMs;
+      state.isRunning = true;
+      updateStartButton();
+      dvToast.show('Countdown Started');
+      startLive();
+    });
+
+    container.querySelector('#dv-c-shape').addEventListener('change', (e) => { state.shape = e.target.value; if(!state.isRunning) drawStatic(); });
+    container.querySelectorAll('#dv-c-bgtype button').forEach((b) => b.addEventListener('click', () => {
+      state.bgType = b.getAttribute('data-k'); render();
+    }));
+    const bg1 = container.querySelector('#dv-c-bg1');
+    if (bg1) bg1.addEventListener('input', (e) => { state.bgColor1 = dvUtil.parseColor(e.target.value, '#1877F2'); if(!state.isRunning) drawStatic(); });
+    const bg2 = container.querySelector('#dv-c-bg2');
+    if (bg2) bg2.addEventListener('input', (e) => { state.bgColor2 = dvUtil.parseColor(e.target.value, '#0F5DC4'); if(!state.isRunning) drawStatic(); });
+    container.querySelector('#dv-c-textcolor').addEventListener('input', (e) => { state.textColor = dvUtil.parseColor(e.target.value, '#FFFFFF'); if(!state.isRunning) drawStatic(); });
+    container.querySelector('#dv-c-wmpos').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      if (v >= 1 && v <= 3){ state.watermarkPos = v; if(!state.isRunning) drawStatic(); }
+    });
+    
+    container.querySelector('#dv-c-save').addEventListener('click', async () => {
+      dvSpinner.show('Saving project…');
+      drawFrameTime(Date.now(), { chroma: false });
+      const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+      const name = `DV-Graphics_Timer_${dvUtil.timestampName()}`;
+      await dvSaveExport({ blob, kind: 'timer', format: 'project', name, recipe: { ...state } });
+      dvSpinner.hide();
+      dvToast.show('Saved to your library!');
+    });
+    container.querySelector('#dv-c-export-png').addEventListener('click', exportPNG);
+    container.querySelector('#dv-c-export-gif').addEventListener('click', exportGIF);
+    container.querySelector('#dv-c-export-video').addEventListener('click', exportVideo);
+  }
+
+  function setupCanvas(){
+    canvas = container.querySelector('#dv-timer-canvas');
+    canvas.width = SIZE; canvas.height = SIZE;
+    ctx = canvas.getContext('2d');
+  }
+
+  function updateStartButton(){
+    const btn = container.querySelector('#dv-c-start');
+    if (!btn) return;
+    if (state.isRunning){
+      btn.textContent = 'Stop Countdown';
+      btn.classList.remove('dv-btn-primary');
+      btn.classList.add('dv-btn-danger');
+    } else {
+      btn.textContent = 'Start Countdown';
+      btn.classList.remove('dv-btn-danger');
+      btn.classList.add('dv-btn-primary');
+    }
+  }
+
+  function getShapePath(){
+    const vectors = {
+      speech_classic: 'M 40 40 h 640 a 40 40 0 0 1 40 40 v 400 a 40 40 0 0 1 -40 40 h -400 l -140 120 l 50 -120 h -150 a 40 40 0 0 1 -40 -40 v -400 a 40 40 0 0 1 40 -40 z',
+      speech_oval: 'M 360 40 C 600 40 700 160 700 300 C 700 440 600 560 360 560 C 280 560 200 540 140 500 C 80 540 40 620 40 620 C 60 560 60 500 80 460 C 30 410 20 350 20 300 C 20 160 120 40 360 40 Z',
+      speech_sharp: 'M 40 40 L 680 40 L 680 540 L 400 540 L 300 680 L 250 540 L 40 540 Z',
+      speech_burst: 'M 360 20 L 420 120 L 540 80 L 520 200 L 660 220 L 580 320 L 700 420 L 580 480 L 640 600 L 520 560 L 460 680 L 360 580 L 260 680 L 200 560 L 80 600 L 140 480 L 20 420 L 140 320 L 60 220 L 200 200 L 180 80 L 300 120 Z',
+      speech_cloud: 'M 220 180 C 220 100 340 100 380 140 C 440 60 580 100 600 200 C 680 200 720 300 660 380 C 720 480 600 560 520 520 C 480 600 320 600 280 520 C 180 580 60 480 120 380 C 40 320 80 180 180 200 C 180 160 200 140 220 180 Z M 160 600 A 30 30 0 1 1 160 660 A 30 30 0 1 1 160 600 Z M 100 680 A 15 15 0 1 1 100 710 A 15 15 0 1 1 100 680 Z',
+      speech_zigzag: 'M 40 100 L 90 60 L 140 100 L 190 60 L 240 100 L 290 60 L 340 100 L 390 60 L 440 100 L 490 60 L 540 100 L 590 60 L 640 100 L 680 140 L 680 460 L 630 500 L 580 460 L 530 500 L 480 460 L 430 500 L 380 460 L 330 500 L 280 460 L 230 500 L 180 460 L 130 500 L 80 460 L 40 500 Z',
+      speech_ribbon: 'M 40 260 L 100 220 L 620 220 L 680 260 L 680 340 L 640 380 L 680 420 L 680 460 L 620 500 L 100 500 L 40 460 L 80 420 L 40 380 Z',
+      speech_puzzle: 'M 60 380 L 460 380 L 460 550 L 60 550 Z M 140 120 L 620 120 L 620 290 L 140 290 Z',
+      speech_scallop: 'M 360 60 C 420 60 460 90 460 90 C 460 90 500 70 540 100 C 540 100 560 140 560 140 C 560 140 610 150 620 190 C 620 190 610 230 610 230 C 610 230 650 260 640 300 C 640 300 610 330 610 330 C 610 330 630 380 600 410 C 600 410 560 420 560 420 C 560 420 560 470 520 490 C 520 490 480 470 480 470 C 480 470 450 510 400 510 C 400 510 370 480 370 480 C 370 480 330 510 280 500 C 280 500 260 460 260 460 C 260 460 210 470 180 440 C 180 440 180 400 180 400 C 180 400 130 390 120 350 C 120 350 140 310 140 310 C 140 310 100 280 110 240 C 110 240 150 220 150 220 C 150 220 140 170 180 140 C 180 140 220 150 220 150 C 220 150 240 100 290 90 C 290 90 320 120 320 120 C 320 120 330 70 360 60 Z',
+      speech_arrow: 'M 100 100 L 620 100 L 620 460 L 220 460 L 160 560 L 160 460 L 100 460 Z',
+      speech_widebox: 'M 30 30 h 660 a 20 20 0 0 1 20 20 v 540 a 20 20 0 0 1 -20 20 h -560 l -80 60 l 20 -60 h -60 a 20 20 0 0 1 -20 -20 v -540 a 20 20 0 0 1 20 -20 z',
+      speech_fulloval: 'M 360 20 C 580 20 700 140 700 300 C 700 440 610 560 400 590 L 300 690 L 320 580 C 130 550 20 440 20 300 C 20 140 140 20 360 20 Z',
+      speech_edgecloud: 'M 130 100 C 130 40 260 40 300 90 C 340 20 480 30 520 100 C 620 90 680 170 660 250 C 700 280 700 360 650 400 C 690 450 660 540 580 560 C 570 620 470 660 400 620 C 350 680 220 670 190 610 C 100 620 40 550 60 480 C 10 440 20 350 80 310 C 60 240 100 150 130 100 Z',
+      speech_fullribbon: 'M 20 220 L 90 160 L 630 160 L 700 220 L 700 500 L 630 560 L 90 560 L 20 500 Z',
+      speech_giantburst: 'M 360 10 L 440 140 L 590 80 L 560 240 L 700 260 L 610 380 L 700 500 L 560 500 L 590 660 L 440 580 L 360 710 L 280 580 L 130 660 L 160 500 L 20 500 L 110 380 L 20 260 L 160 240 L 130 80 L 280 140 Z'
+    };
+    if (vectors[state.shape]) return new Path2D(vectors[state.shape]);
+    const w = SIZE, h = SIZE;
+    ctx.beginPath();
+    if (state.shape === 'circle'){
+      ctx.arc(w/2, h/2, w/2 - 20, 0, Math.PI*2);
+    } else if (state.shape === 'bubble'){
+      const r = 72, pad = 15;
+      ctx.moveTo(pad+r, pad); ctx.lineTo(w-pad-r, pad); ctx.quadraticCurveTo(w-pad, pad, w-pad, pad+r);
+      ctx.lineTo(w-pad, h-pad-r-90); ctx.quadraticCurveTo(w-pad, h-pad-90, w-pad-r, h-pad-90);
+      ctx.lineTo(pad+120, h-pad-90); ctx.lineTo(pad+60, h-pad); ctx.lineTo(pad+90, h-pad-90);
+      ctx.lineTo(pad+r, h-pad-90); ctx.quadraticCurveTo(pad, h-pad-90, pad, h-pad-r-90);
+      ctx.lineTo(pad, pad+r); ctx.quadraticCurveTo(pad, pad, pad+r, pad);
+    } else if (state.shape === 'thought'){
+      ctx.moveTo(w/2 - 150, h - 120);
+      ctx.bezierCurveTo(w/2 - 375, h - 120, w/2 - 450, h/2 + 75, w/2 - 375, h/2);
+      ctx.bezierCurveTo(w/2 - 525, h/2 - 225, w/2 - 225, 60, w/2, 90);
+      ctx.bezierCurveTo(w/2 + 225, 60, w/2 + 525, h/2 - 225, w/2 + 375, h/2);
+      ctx.bezierCurveTo(w/2 + 450, h/2 + 75, w/2 + 375, h - 120, w/2 + 150, h - 120);
+    } else if (state.shape === 'burst'){
+      const cx = w/2, cy = h/2, spikes = 14, outer = w/2 - 25, inner = outer * 0.75;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outer : inner; const a = (i * Math.PI) / spikes;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    } else if (state.shape === 'shield'){
+      const pad = 30; ctx.moveTo(w/2, pad + 30); ctx.lineTo(w - pad - 30, pad + 90);
+      ctx.quadraticCurveTo(w - pad - 30, h/2 + 225, w/2, h - pad); ctx.quadraticCurveTo(pad + 30, h/2 + 225, pad + 30, pad + 90);
+    } else if (state.shape === 'star'){
+      const cx = w/2, cy = h/2, spikes = 5, outer = w/2 - 30, inner = outer * 0.45;
+      for (let i = 0; i < spikes * 2; i++) {
+        const r = i % 2 === 0 ? outer : inner; const a = (i * Math.PI) / spikes - Math.PI / 2;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    } else if (state.shape === 'heart'){
+      ctx.moveTo(w/2, h/2 - 120);
+      ctx.bezierCurveTo(w/2, h/2 - 225, w/2 - 225, h/2 - 375, w/2 - 450, h/2 - 180);
+      ctx.bezierCurveTo(w/2 - 525, h/2 + 75, w/2 - 225, h/2 + 300, w/2, h - 120);
+      ctx.bezierCurveTo(w/2 + 225, h/2 + 300, w/2 + 525, h/2 + 75, w/2 + 450, h/2 - 180);
+      ctx.bezierCurveTo(w/2 + 225, h/2 - 375, w/2, h/2 - 225, w/2, h/2 - 120);
+    } else if (state.shape === 'hexagon'){
+      const cx = w/2, cy = h/2, r = w/2 - 30;
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + Math.PI / 6;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      }
+    } else {
+      const r = 96, pad = 15;
+      ctx.moveTo(pad+r, pad); ctx.arcTo(w-pad, pad, w-pad, h-pad, r); ctx.arcTo(w-pad, h-pad, pad, h-pad, r);
+      ctx.arcTo(pad, h-pad, pad, pad, r); ctx.arcTo(pad, pad, w-pad, pad, r);
+    }
+    ctx.closePath(); return null;
+  }
+
+  function drawFrameTime(nowTs, opts){
+    opts = opts || {};
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    const bgIsTransparent = state.bgType === 'transparent';
+
+    ctx.save();
+    const path = getShapePath();
+    if (path) {
+        ctx.scale(1.5, 1.5);
+        ctx.clip(path);
+        ctx.scale(1/1.5, 1/1.5); 
+    } else {
+        ctx.clip();
+    }
+    
+    if (bgIsTransparent){
+      if (opts.chroma){ ctx.fillStyle = CHROMA; ctx.fillRect(0,0,w,h); }
+    } else if (state.bgType === 'gradient'){
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, state.bgColor1); g.addColorStop(1, state.bgColor2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    } else {
+      ctx.fillStyle = state.bgColor1; ctx.fillRect(0, 0, w, h);
+    }
+    ctx.restore();
+
+    if (state.borderEnabled && !bgIsTransparent){
+      ctx.save();
+      if (path) {
+          ctx.scale(1.5, 1.5);
+          ctx.lineWidth = 12; 
+          ctx.strokeStyle = state.borderColor;
+          ctx.stroke(path);
+      } else {
+          ctx.lineWidth = 12;
+          ctx.strokeStyle = state.borderColor;
+          ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    const diff = state.isRunning ? Math.max(0, state.targetTs - nowTs) : 0;
+    const isZeroState = state.isRunning && diff <= 0;
+    
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = state.textColor;
+
+    if (isZeroState) {
+        ctx.font = `900 120px Roboto, sans-serif`;
+        const zLines = state.timesUpText.split('\n');
+        const zLineH = 140;
+        const zStartY = (h / 2) - ((zLines.length - 1) * zLineH) / 2;
+        zLines.forEach((line, index) => ctx.fillText(line, w / 2, zStartY + (index * zLineH)));
+    } else {
+        ctx.font = `700 90px Roboto, sans-serif`;
+        const lines = state.text.split('\n');
+        const lineHeight = 90 * 1.3;
+        const textStartY = (h / 2 - 120) - ((lines.length - 1) * lineHeight) / 2;
+        lines.forEach((line, index) => ctx.fillText(line, w / 2, textStartY + (index * lineHeight)));
+
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hr = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mn = Math.floor((diff / 1000 / 60) % 60);
+        const sc = Math.floor((diff / 1000) % 60);
+        
+        let timeText = '';
+        if (!state.isRunning) {
+            const staticD = parseInt(state.inDays) || 0;
+            const staticH = parseInt(state.inHours) || 0;
+            const staticM = parseInt(state.inMins) || 0;
+            const staticS = parseInt(state.inSecs) || 0;
+            
+            if (staticD > 0) {
+               timeText = `${staticD}D ${staticH.toString().padStart(2,'0')}:${staticM.toString().padStart(2,'0')}:${staticS.toString().padStart(2,'0')}`;
+               ctx.font = `900 120px monospace`;
+            } else if (staticH > 0 || staticM > 0) {
+               timeText = `${staticH.toString().padStart(2,'0')}:${staticM.toString().padStart(2,'0')}:${staticS.toString().padStart(2,'0')}`;
+               ctx.font = `900 160px monospace`;
+            } else {
+               timeText = `${staticS.toString().padStart(2,'0')}`;
+               ctx.font = `900 320px monospace`;
+            }
+        } else if (d > 0) {
+            timeText = `${d}D ${hr.toString().padStart(2,'0')}:${mn.toString().padStart(2,'0')}:${sc.toString().padStart(2,'0')}`;
+            ctx.font = `900 120px monospace`;
+        } else if (hr > 0 || mn > 0) {
+            timeText = `${hr.toString().padStart(2,'0')}:${mn.toString().padStart(2,'0')}:${sc.toString().padStart(2,'0')}`;
+            ctx.font = `900 160px monospace`;
+        } else {
+            timeText = `${sc.toString().padStart(2,'0')}`;
+            ctx.font = `900 320px monospace`;
+        }
+        ctx.fillText(timeText, w / 2, h / 2 + 140);
+    }
+
+    dvDrawWatermark(ctx, w, h, 'DV-Graphics', state.watermarkPos, 34, h / 2 + 230);
+    dvDrawWatermark(ctx, w, h, 'Rev. Don Victor, PhD', state.watermarkPos, 48, h - 100);
+  }
+
+  function drawStatic() {
+    drawFrameTime(Date.now(), { chroma: false });
+  }
+
+  function startLive(){
+    cancelAnimationFrame(rafId);
+    function loop(){
+      drawFrameTime(Date.now(), { chroma: false });
+      rafId = requestAnimationFrame(loop);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+  function stopLive(){ cancelAnimationFrame(rafId); rafId = null; }
+
+  async function exportPNG(){
+    stopLive();
+    dvSpinner.show('Rendering PNG…');
+    try {
+      drawFrameTime(Date.now(), { chroma: false });
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const name = `DV-Graphics_Timer_${dvUtil.timestampName()}.png`;
+      await dvSaveExport({ blob, kind: 'timer', format: 'png', name, recipe: { ...state } });
+      dvShareSheet.open({ blob, filename: name, mime: 'image/png', title: 'My DV-Graphics Timer' });
+    } catch (err) { dvToast.show('Error saving PNG'); }
+    dvSpinner.hide(); if(state.isRunning) startLive(); else drawStatic();
+  }
+
+  async function exportGIF(){
+    stopLive();
+    dvSpinner.show('Rendering GIF…');
+    try {
+      const isTransparent = state.bgType === 'transparent';
+      const startRenderTime = state.isRunning ? Date.now() : state.targetTs - ((parseInt(state.inDays)||0)*86400000 + (parseInt(state.inHours)||0)*3600000 + (parseInt(state.inMins)||0)*60000 + (parseInt(state.inSecs)||0)*1000);
+      const renderLength = 10000;
+      const blob = await dvRecorder.captureGIF(canvas, (p) => {
+        drawFrameTime(startRenderTime + (p * renderLength), { chroma: isTransparent });
+      }, {
+        frameCount: 30, delay: 333, quality: 10,
+        transparentHex: isTransparent ? CHROMA.replace('#','0x') : null,
+        onProgress: (pct) => dvSpinner.update(`Rendering GIF… ${pct}%`)
+      });
+      const name = `DV-Graphics_Timer_${dvUtil.timestampName()}.gif`;
+      await dvSaveExport({ blob, kind: 'timer', format: 'gif', name, recipe: { ...state } });
+      dvShareSheet.open({ blob, filename: name, mime: 'image/gif', title: 'My DV-Graphics Timer' });
+    } catch (err) { dvToast.show('Error saving GIF'); }
+    dvSpinner.hide(); if(state.isRunning) startLive(); else drawStatic();
+  }
+
+  async function exportVideo(){
+    stopLive();
+    const d = parseInt(state.inDays) || 0;
+    const h = parseInt(state.inHours) || 0;
+    const m = parseInt(state.inMins) || 0;
+    const s = parseInt(state.inSecs) || 0;
+    const totalMs = (d * 86400 + h * 3600 + m * 60 + s) * 1000;
+    const durMs = Math.max(5000, Math.min(totalMs, 60000));
+    
+    dvSpinner.show('Rendering video…');
+    try {
+      const startRenderTime = state.isRunning ? Date.now() : state.targetTs - totalMs;
+      const blob = await dvRecorder.captureMP4(canvas, (elapsedSec) => {
+        drawFrameTime(startRenderTime + (elapsedSec * 1000), { chroma: false });
+      }, { durationMs: durMs, fps: 30 });
+      const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
+      const name = `DV-Graphics_Timer_${dvUtil.timestampName()}.${ext}`;
+      await dvSaveExport({ blob, kind: 'timer', format: 'video', name, recipe: { ...state } });
+      dvShareSheet.open({ blob, filename: name, mime: blob.type, title: 'My DV-Graphics Timer' });
+    } catch (err){ dvToast.show('Error: ' + (err.message || String(err))); }
+    dvSpinner.hide(); if(state.isRunning) startLive(); else drawStatic();
+  }
+
+  dvOn('dv:edit-recipe', (e) => {
+    const rec = e.detail;
+    if (rec.kind !== 'timer') return;
+    Object.assign(state, rec.recipe);
+    state.isRunning = false;
+    dvEmit('dv:navigate', { view: 'timer' });
+  });
+
+  return { render, stopLive, startLive };
+})();
+
+/* ---------- 15. Sidebars: Info + Settings ---------- */
+const dvSidebarInfo = (() => {
+  const root = document.getElementById('dv-sidebar-info');
+  function render(){
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">About</div>
+        <button class="dv-iconbtn" id="dv-info-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body">
+        <button class="dv-menu-item" data-k="about-us">${dvIcon('info')} About Us</button>
+        <button class="dv-menu-item" data-k="about-dev">${dvIcon('pencil')} About Developer</button>
+        <button class="dv-menu-item" data-k="notice">${dvIcon('book')} Proprietary Software Notice</button>
+        <button class="dv-menu-item" data-k="contact">${dvIcon('mail')} Contact Us</button>
+        <button class="dv-menu-item" data-k="howto">${dvIcon('check')} How to Use</button>
+        <button class="dv-menu-item" id="dv-info-exit">${dvIcon('logout')} Exit</button>
+        <div id="dv-info-detail" style="margin-top:16px;"></div>
+        ${dvSocialCtaHtml()}
+      </div>`;
+    root.querySelector('#dv-info-close').addEventListener('click', close);
+    root.querySelector('#dv-info-exit').addEventListener('click', close);
+    root.querySelectorAll('[data-k]').forEach((btn) => btn.addEventListener('click', () => showDetail(btn.getAttribute('data-k'))));
+  }
+  function showDetail(key){
+    const wrap = root.querySelector('#dv-info-detail');
+    const paras = dvConfig.aboutDeveloperParagraphs;
+    const devBlock = `
+      <div class="dv-devphoto-wrap">
+        <div class="dv-devphoto-ring"></div>
+        <div class="dv-devphoto"><img src="${dvConfig.developerPhoto}" alt="${dvUtil.escapeHtml(dvConfig.developerName)}"></div>
+      </div>
+      <p>${dvUtil.escapeHtml(paras[0])}</p>
+      <div id="dv-devbio-more" style="display:none;">
+        ${paras.slice(1).map((p) => `<p style="margin-top:12px;">${dvUtil.escapeHtml(p)}</p>`).join('')}
+      </div>
+      <button class="dv-showmore" id="dv-devbio-toggle">Show more</button>`;
+    const map = {
+      'about-us': dvConfig.aboutUs,
+      'about-dev': devBlock,
+      'notice': dvConfig.proprietaryNotice,
+      'contact': `Email us at ${dvConfig.contactEmail} · ${dvConfig.website}`,
+      'howto': dvConfig.howToUse.map((s, i) => `${i+1}. ${dvUtil.escapeHtml(s)}`).join('<br>')
+    };
+    wrap.innerHTML = `<div class="dv-card" style="text-align:${key==='about-dev'?'center':'left'};">${map[key] || ''}</div>`;
+    if (key === 'about-dev'){
+      const moreEl = wrap.querySelector('#dv-devbio-more');
+      const toggleBtn = wrap.querySelector('#dv-devbio-toggle');
+      toggleBtn.addEventListener('click', () => {
+        const showing = moreEl.style.display !== 'none';
+        moreEl.style.display = showing ? 'none' : 'block';
+        toggleBtn.textContent = showing ? 'Show more' : 'Show less';
+      });
+    }
+  }
+  function open(){ render(); root.classList.add('dv-open'); }
+  function close(){ root.classList.remove('dv-open'); }
+  return { open, close };
+})();
+
+const dvSidebarSettings = (() => {
+  const root = document.getElementById('dv-sidebar-settings');
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+
+  function render(){
+    const isDark = dvTheme.get() === 'dark';
+    root.innerHTML = `
+      <div class="dv-modal-header">
+        <div class="dv-modal-title">Settings</div>
+        <button class="dv-iconbtn" id="dv-set-close">${dvIcon('close')}</button>
+      </div>
+      <div class="dv-modal-body">
+        <div class="dv-menu-item" style="border-bottom:1px solid var(--dv-border);">
+          <span style="flex:1;display:flex;align-items:center;gap:14px;">${dvIcon(isDark?'moon':'sun')} Dark mode</span>
+          <button class="dv-switch ${isDark?'dv-on':''}" id="dv-set-theme"></button>
+        </div>
+        <div class="dv-field" style="margin-top:16px;">
+          <label class="dv-label">Accent colour</label>
+          <div class="dv-swatchrow" id="dv-set-accent">
+            ${dvAccent.PALETTE.map((c) => `<button class="dv-swatch ${dvAccent.get().toUpperCase()===c.hex.toUpperCase()?'dv-active':''}" data-hex="${c.hex}" style="background:${c.hex};" aria-label="${c.name}">${dvAccent.get().toUpperCase()===c.hex.toUpperCase()?dvIcon('check'):''}</button>`).join('')}
+          </div>
+        </div>
+        <button class="dv-menu-item" id="dv-set-install">${dvIcon('install')} Install App</button>
+        <button class="dv-menu-item" id="dv-set-share">${dvIcon('share')} Share App</button>
+        <button class="dv-menu-item" id="dv-set-exit">${dvIcon('logout')} Exit</button>
+        <div class="dv-muted" style="margin-top:20px;text-align:center;">${dvUtil.escapeHtml(dvConfig.appName)} v${dvConfig.version}</div>
+        ${dvSocialCtaHtml()}
+      </div>`;
+    root.querySelector('#dv-set-close').addEventListener('click', close);
+    root.querySelector('#dv-set-exit').addEventListener('click', close);
+    root.querySelector('#dv-set-theme').addEventListener('click', (e) => {
+      dvTheme.toggle();
+      const nowDark = dvTheme.get() === 'dark';
+      e.target.classList.toggle('dv-on', nowDark);
+    });
+    root.querySelectorAll('#dv-set-accent button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        dvAccent.apply(btn.getAttribute('data-hex'));
+        root.querySelectorAll('#dv-set-accent button').forEach((b) => {
+          b.classList.remove('dv-active');
+          b.innerHTML = '';
+        });
+        btn.classList.add('dv-active');
+        btn.innerHTML = dvIcon('check');
+      });
+    });
+    root.querySelector('#dv-set-install').addEventListener('click', async () => {
+      if (deferredInstallPrompt){
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        dvToast.show('Use your browser menu → "Add to Home screen" to install');
+      }
+    });
+    root.querySelector('#dv-set-share').addEventListener('click', async () => {
+      const shareData = { title: dvConfig.appName, text: dvConfig.tagline, url: dvConfig.website };
+      if (navigator.share){ try{ await navigator.share(shareData); } catch(e){} }
+      else { dvToast.show(dvConfig.website); }
+    });
+  }
+  function open(){ render(); root.classList.add('dv-open'); }
+  function close(){ root.classList.remove('dv-open'); }
+  return { open, close };
+})();
+
+/* ---------- 16. Navigation ---------- */
+const dvNav = (() => {
+  const views = { home: dvHomeWidget, ticker: dvTickerStudio, sticker: dvStickerStudio, timer: dvCountdownStudio, saved: dvSavedWidget };
+  let currentView = 'home';
+  function go(view){
+    if (!views[view]) return;
+    if (currentView === 'ticker' && dvTickerStudio.stopLive) dvTickerStudio.stopLive();
+    if (currentView === 'sticker' && dvStickerStudio.stopLive) dvStickerStudio.stopLive();
+    if (currentView === 'timer' && dvCountdownStudio.stopLive) dvCountdownStudio.stopLive();
+    currentView = view;
+    document.querySelectorAll('.dv-view').forEach((v) => v.classList.remove('dv-view-active'));
+    document.getElementById('dv-view-' + view).classList.add('dv-view-active');
+    document.querySelectorAll('.dv-navbtn').forEach((b) => b.classList.toggle('dv-active', b.getAttribute('data-dv-view') === view));
+    document.getElementById('dv-view-root').scrollTop = 0;
+    views[view].render();
+  }
+  function init(){
+    document.querySelectorAll('.dv-navbtn').forEach((b) => b.addEventListener('click', () => go(b.getAttribute('data-dv-view'))));
+    dvOn('dv:navigate', (e) => go(e.detail.view));
+    go('home');
+  }
+  return { init, go };
+})();
+
+/* ---------- 17. Boot ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  dvTheme.init();
+  dvAccent.init();
+  document.getElementById('dv-header-title-text').textContent = dvConfig.appName;
+  document.getElementById('dv-btn-info').addEventListener('click', dvSidebarInfo.open);
+  document.getElementById('dv-btn-settings').addEventListener('click', dvSidebarSettings.open);
+  document.getElementById('dv-nav-notes').addEventListener('click', () => dvNotesLanding.open());
+  dvNav.init();
+
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+});
+// app.js ends here
 </script>
-
 </body>
 </html>
